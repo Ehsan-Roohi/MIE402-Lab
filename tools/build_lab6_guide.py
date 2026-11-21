@@ -40,9 +40,9 @@ PAIR_A = ("Use the other assigned pair, R1 left and R2 right (page 5). Complete 
           "with both rotors in view. Measure lux at each bulb position in both stages.")
 TALL_A = ("Use the two tall bulbs, R1 left and R2 right, at equal lamp distance (page 5). Complete the common Stage A "
           "run (pages 1-3) with both rotors in view. Measure lux at each bulb position in both stages.")
-TALL_B = ("Reverse-rotation team - two tall bulbs. B: exchange positions after cooling and repeat. Then test the same "
-          "tall R1 with the hair dryer (COOL, then LOW WARM), test lamp off (page 5). Fill the four-row table below. "
-          "The instructor takes the thermal images.")
+TALL_B = ("Reverse-rotation team - two tall bulbs, with the witness vane and the instructor's thermal images (pages 5 "
+          "and 7). B: exchange positions after cooling and repeat. Then test the same tall R1 with the hair dryer (COOL, "
+          "then LOW WARM), test lamp off. Fill the four-row table below.")
 SWAP_B = ("Two bulbs - swap: after cooling, exchange the two bulbs and repeat with the same lamp, power, heating time "
           "and cameras (page 5). Does the reversal follow the bulb or its side?")
 SPIN_B = ("Dark spin test (page 6): lamp off, bulb on the record player. Run 33 1/3 rpm twice and 45 rpm twice, 90 s "
@@ -276,9 +276,9 @@ def page_report(story):
 
 # ----------------------------------------------------------------------------------------------- page 5: two-bulb teams
 def page_pairs(story):
-    story.append(P("Two-bulb teams and the hair-dryer test", H1))
+    story.append(P("Two-bulb teams, the witness vane and the hair-dryer test", H1))
     story.append(FIG.swap())
-    story.append(Spacer(1, 4))
+    story.append(Spacer(1, 3))
     story += steps([
         "Record the ID of each bulb as R1 or R2 and keep the labels. The tall pair uses the same R1/R2 mapping in "
         "every section. From the lamp, R1 is left and R2 right, equal distance and rotor height, space between them.",
@@ -286,20 +286,79 @@ def page_pairs(story):
         "vanes; run Lab6_Rotor_Speed.py once per bulb with its own ellipse.",
         f"Stage B: let both rotors stop and cool at least {COOL_MIN} min, exchange the bulbs (Figure 5) and repeat "
         "with the same power, heating time and cameras.",
-        "Reverse-rotation team: after off_start take three more 17 s Chronos clips as soon as Chronos is ready.",
     ])
+    story.append(P("Reverse-rotation (tall-bulb) team only", H2))
+    story += steps([
+        "<b>Witness vane.</b> Hang the aluminium witness vane (16 × 16 mm, one face painted black) by a thin thread from "
+        "a lab stand next to R1: black face toward the lamp, at rotor height and at the same distance from the lamp as "
+        "R1's rotor centre, about 3-4 cm to the side so that neither shadows the other (Figure 8, page 7). It stays "
+        "for both light stages. Put a piece of black tape on the bench out of the lamp light as a room-temperature "
+        "reference.",
+        "<b>Thermal images.</b> The instructor photographs R1, the witness vane and the reference tape with the Fluke "
+        "camera during your light runs and the dryer runs (page 7). One student calls the stopwatch time aloud at "
+        "ON, OFF and every 30 s; another logs the wall-clock time of every ON and OFF to the second.",
+        "After off_start take three more 17 s Chronos clips as soon as Chronos is ready. Keep Phone 1 running until "
+        "both rotors stop.",
+    ], start=4)
     story.append(P("Hair-dryer test after Stage B (reverse-rotation team only)", H2))
     story += steps([
-        "Same tall R1, stopped and cool. Test lamp and phone flash off. Phone 1 above the hub, clock in view. Nozzle "
-        "aimed at the glass from 30 cm, at vane height.",
+        "Same tall R1, stopped and cool. Test lamp and phone flash off. Move the witness vane out of the air stream. "
+        "Phone 1 above the hub, clock in view. Nozzle aimed at the glass from 30 cm, at vane height.",
         "Film 10 s at rest. COOL on low fan for 150 s. Show dryer ON and OFF on camera and log their wall-clock times. "
         "Film at least 150 s after dryer OFF and until R1 stops. Cool, then repeat on LOW WARM at the same fan speed "
-        "and distance. Stop if the base moves. Tell the instructor when you switch the dryer.",
+        "and distance. Stop if the base moves. Tell the instructor before you switch the dryer.",
         "Analyse each dryer film with Lab6_Rotor_Speed.py (use --on and --off for dryer ON and OFF; --forward cw or "
         "ccw as for the lamp runs). Report the direction during and after the air flow and any reversal time.",
     ])
     story.append(P("Fill the four-row table on your session page (A/R1, A/R2, B/R1, B/R2). Did the reversal follow "
-                   "the bulb or its side?", NOTE))
+                   "the bulb or its side? The instructor adds the glass and witness-vane temperatures.", NOTE))
+
+
+# ----------------------------------------------------------------------------------------------- page 7: thermal
+THERM = [["Run", "Take an image at (stopwatch time)"],
+         ["Lamp run A and B", "before ON; 30, 60, 120, 180 s after ON; at OFF (240 s); 10, 20, 30, 45, 60, 90, 120, 180 s "
+                              "after OFF; at the first sustained reversal if it is seen"],
+         ["Dryer COOL and LOW WARM", "before dryer ON; 30, 60, 120 s after ON; at dryer OFF (150 s); 10, 20, 30, 60, 90, "
+                                     "120, 180 s after dryer OFF; at a reversal"]]
+
+
+def page_thermal(story):
+    story.append(P("Thermal images (instructor, with the tall-bulb team)", H1))
+    story.append(P("One Fluke Ti401 PRO is used per session, with the tall-bulb team only. The camera cannot record video "
+                   "or capture at intervals, so take single radiometric images (.is2) at fixed times, holding the camera "
+                   "by hand. Each .is2 file stores the temperature of every pixel, so the measurement points are placed "
+                   "afterwards; the camera does not have to be aimed exactly.", NOTE))
+    story.append(FIG.thermal_setup())
+    story.append(P("Before the session", H2))
+    story += steps([
+        "Set the camera date and time to the phone clock, to the second (the image time stamp is the time base).",
+        "Image format: <b>IS2</b> (radiometric), not JPEG only. Emissivity <b>0.93</b> (glass about 0.92, black paint "
+        "about 0.95), reflected background temperature = room temperature, transmission 100 %. Palette and span do "
+        "not matter for the stored data.",
+        "Mark the camera position with tape: about 50 cm from R1, beside it on the side away from R2, roughly at right "
+        "angles to the lamp axis and a little above vane height. From there the lamp-side and far-side edges of the "
+        "glass (points 1 and 2) are both visible and the lamp is not reflected toward the camera. Use the laser "
+        "distance on the screen to keep the same distance every time.",
+    ])
+    story.append(P("During each run", H2))
+    story += steps([
+        "Every image must contain points 1-4 of Figure 8: R1 glass on the lamp side and on the far side at vane height, "
+        "the black face of the witness vane, and the reference tape. Include R2 if it fits.",
+        "Brace the camera: elbows on the bench or the camera resting on a box at the marked spot. Let the autofocus "
+        "settle, then capture.",
+    ], start=4)
+    story.append(table(THERM, [1.5 * inch, W - 1.5 * inch]))
+    story.append(Spacer(1, 3))
+    story += steps([
+        "Log for every image: image number, stopwatch time and event (e.g. A, OFF+30). The team's wall-clock log of ON "
+        "and OFF connects the images to the movies.",
+        "After the session: import the .is2 files with Fluke Connect desktop, place spot or box markers on points 1-4 "
+        "and export the temperatures with the image times to a CSV, one file per run.",
+    ], start=6)
+    story.append(P("What these data are for: the glass warming and cooling and the lamp-side/far-side difference, and the "
+                   "witness-vane temperature rise and decay, are the inputs of the thermal model that predicts when the "
+                   "rotor reverses. The witness vane is in room air, so its cooling is faster than inside the bulb; its "
+                   "initial heating rate gives the absorbed light power.", BS))
 
 
 # ----------------------------------------------------------------------------------------------- page 6: spin + pulse
@@ -372,7 +431,7 @@ def build_pdf(path, pages):
 
 if __name__ == "__main__":
     print(write_csv())
-    pages = [page_setup, page_sequence, page_analysis, page_report, page_pairs, page_spin_pulse] + \
+    pages = [page_setup, page_sequence, page_analysis, page_report, page_pairs, page_spin_pulse, page_thermal] + \
             [lambda st, s=s, g=g: session_page(st, s, g) for s, g in PLAN.items()]
     guide = os.path.join(DOCS, "MIE402_Lab6_Radiometer_Instructions_Fall2026.pdf")
     build_pdf(guide, pages); print(guide)

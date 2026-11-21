@@ -269,3 +269,44 @@ def pulse(width=500, height=95):
     txt(d, x0 + 30, 63, "phone: 5 s before ON until the rotor stops (each pulse)", 6.5, BLUE)
     txt(d, 6, 12, "lamp", 6.5)
     return d
+
+
+# ------------------------------------------------------------------------------------------------ figure 8
+def thermal_setup(width=500, height=200):
+    d = Drawing(width, height)
+    d.add(Rect(0, 0, width, height, fillColor=None, strokeColor=GREY, strokeWidth=0.4))
+    txt(d, 6, height - 12, "Figure 8. Tall-bulb bench from above, with the witness vane and the thermal-camera position", 8,
+        bold=True)
+    # lamp
+    d.add(Rect(30, 30, 16, 135, fillColor=LAMP, strokeColor=INK)); txt(d, 38, 19, "lamp", 7.5, anchor="middle")
+    for y in (50, 85, 120, 152):
+        arrow(d, 50, y, 78, y, colors.HexColor("#d4a300"), 0.8, 4)
+    # R1 and R2
+    for cy, lab in ((115, "R1"), (55, "R2")):
+        d.add(Circle(120, cy, 26, fillColor=GLASS, strokeColor=BLUE)); rotor_top(d, 120, cy, 18)
+        txt(d, 150, cy - 26, lab, 8, RED, bold=True)
+    # witness vane (hung on a thread) beside R1, same distance from the lamp, not shadowed
+    d.add(Line(120, 149, 120, 157, strokeColor=colors.HexColor("#c9c9c9"), strokeWidth=3.2))
+    d.add(Line(118, 149, 118, 157, strokeColor=INK, strokeWidth=1.4))
+    txt(d, 140, 176, "W: witness vane, black face to the lamp,", 6.8)
+    txt(d, 140, 167, "same lamp distance as the rotor centre", 6.8)
+    # reference tape
+    d.add(Rect(176, 22, 14, 8, fillColor=INK, strokeColor=INK)); txt(d, 194, 23, "Ref: black tape at room temperature,", 6.8)
+    txt(d, 194, 14, "out of the lamp light", 6.8)
+    # points
+    for (x, y, n) in ((95, 115, "1"), (146, 107, "2"), (108, 153, "3"), (183, 34, "4")):
+        d.add(Circle(x, y, 5.5, fillColor=colors.white, strokeColor=RED, strokeWidth=1)); txt(d, x, y - 2.5, n, 6.5, RED, "middle", True)
+    # camera
+    d.add(Polygon([312, 150, 342, 164, 334, 180, 304, 166], fillColor=colors.HexColor("#444444"), strokeColor=INK))
+    arrow(d, 304, 160, 150, 128, BLUE, 1.0)
+    txt(d, 225, 132, "about 50 cm", 6.8, BLUE, "middle")
+    txt(d, 350, 178, "Fluke Ti401 PRO by hand, beside R1", 6.8, BLUE)
+    txt(d, 350, 169, "(away from R2), about at right angles", 6.8, BLUE)
+    txt(d, 350, 160, "to the lamp axis, a little above the vanes:", 6.8, BLUE)
+    txt(d, 350, 151, "glass edges 1 and 2 both visible", 6.8, BLUE)
+    txt(d, 330, 70, "Points read later on every image:", 6.8, bold=True)
+    txt(d, 330, 60, "1 glass of R1, lamp side, vane height", 6.8)
+    txt(d, 330, 50, "2 glass of R1, far side, vane height", 6.8)
+    txt(d, 330, 40, "3 witness vane, black face", 6.8)
+    txt(d, 330, 30, "4 reference tape", 6.8)
+    return d
