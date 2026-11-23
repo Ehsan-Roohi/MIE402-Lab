@@ -10,6 +10,9 @@ full speed history of one bulb from before lamp ON until the rotor stops after O
 fixed 240 s heating) and analyses it in the lab with Lab6_Rotor_Speed.py (signed speed, reversal time, reverse
 speed and turns). Stage B tasks change one thing that may control the reversal: lamp power, lamp distance, pulse
 length, bulb position (swap), or measure the gas-drag time alone (dark spin test).
+Revised Nov 23: every group starts with a short dark spin test S0 (two runs, lamp OFF, cool bulb) analysed with
+Lab6_Rotor_Speed.py --spin, which fits gas drag alone and gas drag + pivot (Coulomb) friction. With labels
+(--session --group --bulb --run) every analysis appends to Lab6_class_results.csv; groups submit it with the movies.
 """
 import csv
 import os
@@ -34,19 +37,23 @@ COLAB = ("https://colab.research.google.com/github/Ehsan-Roohi/MIE402-Lab/blob/m
          "Lab6_Rotor_Speed_Colab.ipynb")
 
 # ----------------------------------------------------------------------------------------------- assignments
-COMMON_A = ("Complete the common Stage A (pages 1-3): one lamp-off reversal run on your bulb, analysed in the lab. "
-            "Measure lamp-off and lamp-on lux at each bulb position in both stages.")
-PAIR_A = ("Use the other assigned pair, R1 left and R2 right (page 5). Complete the common Stage A run (pages 1-3) "
+S0_TXT = ("First, before any lamp: dark spin test S0 on your bulb (page 6, two runs, about 6 min). ")
+COMMON_A = (S0_TXT + "Then complete the common Stage A (pages 1-3): one lamp-off reversal run on your bulb, analysed "
+            "in the lab. Measure lamp-off and lamp-on lux at each bulb position in both stages.")
+PAIR_A = (S0_TXT.replace("on your bulb (page 6, two runs", "on R1 and on R2 (page 6, one run each") +
+          "Use the other assigned pair, R1 left and R2 right (page 5). Complete the common Stage A run (pages 1-3) "
           "with both rotors in view. Measure lux at each bulb position in both stages.")
-TALL_A = ("Use the two tall bulbs, R1 left and R2 right, at equal lamp distance (page 5). Complete the common Stage A "
+TALL_A = (S0_TXT.replace("on your bulb (page 6, two runs", "on R1 and on R2 (page 6, one run each") +
+          "Use the two tall bulbs, R1 left and R2 right, at equal lamp distance (page 5). Complete the common Stage A "
           "run (pages 1-3) with both rotors in view. Measure lux at each bulb position in both stages.")
 TALL_B = ("Reverse-rotation team - two tall bulbs, with the witness vane and the instructor's thermal images (pages 5 "
           "and 7). B: exchange positions after cooling and repeat. Then test the same tall R1 with the hair dryer (COOL, "
           "then LOW WARM), test lamp off. Fill the four-row table below.")
 SWAP_B = ("Two bulbs - swap: after cooling, exchange the two bulbs and repeat with the same lamp, power, heating time "
           "and cameras (page 5). Does the reversal follow the bulb or its side?")
-SPIN_B = ("Dark spin test (page 6): lamp off, bulb on the record player. Run 33 1/3 rpm twice and 45 rpm twice, 90 s "
-          "each; after each run stop the platter and film the rotor until it stops. Measure the decay time.")
+SPIN_B = ("Full dark spin test (page 6): after cooling, lamp away and OFF, bulb on the turntable. Runs S1-S4: 33 1/3 "
+          "rpm twice and 45 rpm twice, 90 s each; then S5: 45 rpm for only 20 s. After each run stop the platter and "
+          "film until the rotor stops. Analyse every run with --spin: gas-drag time, pivot friction, preferred model.")
 PULSE_B = ("Light-pulse test (page 6): same bulb, Stage A position, full power. From rest and cool, lamp ON for 5 s, "
            "then OFF; film until the rotor stops. Cool at least 10 min, then repeat with a 20 s pulse. Does a short "
            "pulse also give a reversal?")
@@ -149,8 +156,9 @@ def page_setup(story, checklist=False):
     story.append(P("<b>Goal.</b> Under the lamp the rotor turns forward. After the lamp goes OFF it slows down, and many "
                    "rotors then turn <b>backward</b> for a while. Your job: record one clean lamp-off run on your bulb, "
                    "measure the reversal in the lab with <i>Lab6_Rotor_Speed.py</i>, then change one thing (Stage B) "
-                   "and see how the reversal changes. All groups use the same recording sequence so that every run in "
-                   "the class can be compared.", NOTE))
+                   "and see how the reversal changes. Before any lamp, every group also measures how the rotor coasts in the "
+                   "dark (spin test S0, page 6): this separates gas drag from pivot friction for your bulb. All groups use "
+                   "the same recording sequence so that every run in the class can be compared.", NOTE))
     story.append(FIG.bench_top())
     story.append(Spacer(1, 4))
     story.append(P("Set up", H2))
@@ -194,6 +202,9 @@ def page_sequence(story, checklist=False):
     story.append(FIG.timeline(heat=HEAT_S))
     story.append(Spacer(1, 4))
     story.append(table(SEQ, [0.25 * inch, 0.85 * inch, W - 1.1 * inch]))
+    story.append(P("<b>Start of the session (before any lamp): dark spin test S0 on page 6.</b> The bulb must be at "
+                   "room temperature, so S0 comes first. If groups share a turntable, take turns in the order the TA "
+                   "posts; the others set up Stage A meanwhile.", BS))
     story.append(P("Before Stage B", H2))
     story.append(P(f"Let the rotor stop and cool at least {COOL_MIN} min (log the wait). Set up your Stage B change, "
                    "repeat the lux readings and repeat the same sequence with the same heating time. Spin and pulse "
@@ -201,7 +212,7 @@ def page_sequence(story, checklist=False):
     story.append(P("<b>Thermal images:</b> the instructor takes the Fluke images during the session. Keep the clock in "
                    "view and log wall-clock ON/OFF times. Do not touch the bulb while an image is taken.", BS))
     story.append(P("<b>Once per group:</b> photograph a vane face-on beside a millimetre ruler at vane depth.", BS))
-    story.append(P("<b>Files:</b> one folder per group: A_phone, A_on_start, A_off_start, A_off_event01, ... (B_ for "
+    story.append(P("<b>Files:</b> one folder per group: S0a_phone, S0b_phone, A_phone, A_on_start, A_off_start, A_off_event01, ... (B_ for "
                    "Stage B). Chronos: H.264 MP4, overlay off. <b>Before leaving:</b> play every file; check that the "
                    "vanes, the ON and OFF moments and the clock are visible for the whole run. Repeat any unusable run "
                    "while the setup is available.", BS))
@@ -230,7 +241,13 @@ def page_analysis(story):
     story += steps([
         "Read the file times of lamp ON and OFF in the movie player. Run (example values):",
     ], start=3)
-    story.append(P("python Lab6_Rotor_Speed.py A_phone.mov --ellipse 812 1305 140 60 0 --on 5.2 --off 245.3", CODE))
+    story.append(P("python Lab6_Rotor_Speed.py A_phone.mov --ellipse 812 1305 140 60 0 --on 5.2 --off 245.3 "
+                   "--session \"Tue PM\" --group 3 --bulb 7 --run A", CODE))
+    story.append(P("Spin runs: --off is the file time when the platter stops, plus --spin and the platter speed:", BS))
+    story.append(P("python Lab6_Rotor_Speed.py S0a_phone.mov --ellipse 812 1305 140 60 0 --off 71.4 --spin "
+                   "--platter-rpm 45 --session \"Tue PM\" --group 3 --bulb 7 --run S0a", CODE))
+    story.append(P("Always give --session, --group, --bulb and --run: every analysis then adds one row to "
+                   "<b>Lab6_class_results.csv</b>, the file the class data are pooled from.", BS))
     story += steps([
         "If the camera moved slightly, add --anchor X Y W H: a fixed, textured patch such as the bulb base, read "
         "from the same grid frame. For a slow-motion file add --capture-fps with the real capture rate.",
@@ -239,6 +256,12 @@ def page_analysis(story):
         "clip if available) and note the frame numbers.",
     ], start=4)
     story.append(FIG.expected())
+    story.append(P("Spin results (S0 runs; numbers from S0a_phone_summary.txt)", H2))
+    story.append(table([["run / bulb", "platter rpm", "start rpm", "gas-drag time (s)", "pivot friction wc (rpm)",
+                         "drag-only decay time (s)", "preferred model", "stop (s)"],
+                        ["S0a /", "45", "", "", "", "", "", ""], ["S0b /", "33", "", "", "", "", "", ""]],
+                       [0.75 * inch, 0.6 * inch, 0.6 * inch, 0.8 * inch, 0.95 * inch, 0.95 * inch, 1.05 * inch,
+                        W - 5.7 * inch], rowh=[None, 17, 17]))
     story.append(P("Results table (fill in the lab, one row per run and bulb; numbers from A_phone_summary.txt)", H2))
     story.append(table([["run / bulb", "1 steady rpm", "2 decay time (s)", "3 reversal time after OFF (s)",
                          "4 fastest reverse rpm", "5 reverse turns", "6 stop (s after OFF)", "confirmed in frames?"],
@@ -264,13 +287,19 @@ def page_report(story):
         "Explain the forward rotation and the reversal with gas-surface momentum transfer and the heating and "
         "cooling of the vanes (Pre-Lab 6 model, Lecture 07). Lux is not absorbed heating power; one A/B pair is not a "
         "full response curve.",
-        "Spin groups: the decay time of each spin run, their mean and spread, and how it compares with the decay "
-        "after lamp OFF. Pulse groups: peak speed, time of the peak, and reversal (or not) for both pulses.",
+        "Dark spin test (all groups): the speed plot of each S0 run with both fitted curves. Which model describes the "
+        "coast-down: gas drag alone (exponential) or gas drag + pivot friction (curve that reaches zero in a finite "
+        "time)? Give the gas-drag time and wc, and compare the gas-drag time with the decay time after lamp OFF.",
+        "Spin groups: the same for S1-S5, the mean and spread of the gas-drag time and wc, and whether they depend "
+        "on the start speed. Pulse groups: peak speed, time of the peak, and reversal (or not) for both pulses.",
+        "Upload the group folder (all Phone 1 movies, every _speed.csv and _summary.txt, Lab6_class_results.csv and "
+        "the run log) to the Lab 6 data folder announced on Canvas.",
     ], B)
     story.append(P("What the class data will be used for", H2))
-    story.append(P("The instructor pools all runs by bulb ID. The steady speed against lux, the decay time after OFF, "
-                   "the gas-drag time from the dark spin test and the reversal times are compared with molecular "
-                   "(DSMC) simulations of the same rotor. Careful, complete runs on identified bulbs are worth more "
+    story.append(P("The instructor pools all runs by bulb ID. The dark spin tests give each bulb's gas-drag time and "
+                   "pivot friction; with the vane mass, the gas-drag time gives the gas pressure inside the bulb and so "
+                   "its Knudsen number. The steady speed against lux, the decay after OFF and the reversal times are "
+                   "then compared with molecular (DSMC) simulations of the same rotor at that Knudsen number. Careful, complete runs on identified bulbs are worth more "
                    "than many partial ones.", NOTE))
 
 
@@ -363,22 +392,33 @@ def page_thermal(story):
 
 # ----------------------------------------------------------------------------------------------- page 6: spin + pulse
 def page_spin_pulse(story):
-    story.append(P("Dark spin test and light-pulse test", H1))
+    story.append(P("Dark spin test (S0: every group) and light-pulse test", H1))
     story.append(P("<b>Why.</b> After lamp OFF the rotor slows for two reasons at once: gas drag, and the vanes cooling. "
-                   "In the dark spin test the vanes stay at room temperature, so the rotor slows by gas drag (and pivot "
-                   "friction) only. The pulse test shows whether a short heating also produces a reversal.", NOTE))
+                   "In the dark spin test the vanes stay at room temperature, so only the gas drag and the friction of "
+                   "the pivot slow it. They leave different marks: gas drag alone gives an exponential decay that never "
+                   "quite reaches zero; pivot friction makes the speed fall to zero in a finite time. The program fits "
+                   "both and tells which one your data prefer. Pooled over all groups, these runs give each bulb's "
+                   "drag time, its friction and its internal pressure.", NOTE))
     story.append(FIG.spin_test())
+    story.append(P("S0 - every group, first thing, lamp OFF, bulb at room temperature", H2))
     story += steps([
-        f"Finish Stage A, let the bulb cool at least {COOL_MIN} min, move the lamp away and keep it OFF.",
-        "Fix the bulb base at the centre of the record-player platter with putty or double-sided tape; lock the tone "
-        "arm in its rest. The glass must not touch anything.",
-        "Phone 1 on its own tripod, above the rotor, clock in view, exposure locked. Start filming; 10 s at rest; "
-        "platter ON at 33 1/3 rpm for 90 s; switch it off and hold the platter rim still; film until the rotor has "
-        "stopped relative to the glass (at least 90 s). Start a Chronos clip at the stop.",
-        "Repeat: 33 1/3 rpm once more, then 45 rpm twice, 2 min apart. Log the wall-clock stop times.",
-        "Analyse the part after the stop with Lab6_Rotor_Speed.py (--t0 = file time of the stop, --off = the same "
-        "time); report the decay time of each run.",
+        "Lamp away and OFF. Fix the bulb base at the centre of the turntable (record player or bearing turntable) with "
+        "putty or double-sided tape; lock the tone arm in its rest. The glass must not touch anything.",
+        "Phone 1 on its own tripod, above the rotor, hub and vanes in view, clock in view, exposure locked. Start "
+        "filming; 10 s at rest; platter ON at 45 rpm for 60 s; switch it off and hold the platter rim still. Log the "
+        "wall-clock time of the stop. Film until the rotor has stopped relative to the glass (at most 120 s).",
+        "S0b: the same at 33 1/3 rpm. Two-bulb teams: one 45 rpm run on R1 and one on R2 instead.",
+        "Analyse each run with --spin (page 3): --off = file time when the platter stops, --platter-rpm, and the "
+        "labels. Fill the spin results table. Then put the bulb on its Stage A mark.",
     ])
+    story.append(P("Spin groups (Stage B): runs S1-S5", H2))
+    story += steps([
+        f"After Stage A let the bulb cool at least {COOL_MIN} min, lamp away and OFF, bulb on the turntable as for S0.",
+        "S1, S2 at 33 1/3 rpm and S3, S4 at 45 rpm, platter ON for 90 s each, 2 min apart; S5 at 45 rpm for only "
+        "20 s (the rotor has not caught up with the platter). Film each until the rotor stops; log the stop times.",
+        "Analyse every run with --spin. Report the gas-drag time and wc of each run, their mean and spread, and "
+        "whether they change with the start speed.",
+    ], start=5)
     story.append(Spacer(1, 4))
     story.append(FIG.pulse())
     story += steps([
@@ -393,8 +433,8 @@ def page_spin_pulse(story):
 # ----------------------------------------------------------------------------------------------- session pages
 def session_page(story, session, groups):
     story.append(P(f"{session} — your group's task", H1))
-    story.append(P("Find your group. Everyone does the common Stage A run (pages 1-3) and analyses it in the lab; then "
-                   "do the single Stage B task in your row.", B))
+    story.append(P("Find your group. Everyone starts with the dark spin test S0 (page 6), then does the common Stage A "
+                   "run (pages 1-3) and analyses both in the lab; then do the single Stage B task in your row.", B))
     rows = [["Group", "Task", "Stage B — after Stage A and at least 10 min of cooling"]]
     tall = None
     for g in range(1, 7):

@@ -22,6 +22,12 @@ Step 2 - measure:
   --capture-fps  real capture rate if the file is slow motion (e.g. 240 for a 240 fps phone slo-mo)
   --forward   auto (direction while the lamp is on), cw or ccw (as seen by the camera)
 
+Dark spin test (record player, lamp OFF): --off = file time when the platter stops, plus --spin:
+    python Lab6_Rotor_Speed.py S1.mov --ellipse 812 1305 140 60 0 --off 71.4 --spin --platter-rpm 45            --session "Tue PM" --group 3 --bulb 7 --run S1
+  fits the coast-down with (G) gas drag only, w = w0 exp(-t/tau), and (F) gas drag + pivot friction,
+  w = (w0 + wc) exp(-t/tau) - wc until it stops; reports both and which one the data prefer (BIC).
+Labels --session --group --bulb --run: every analysis appends one row to Lab6_class_results.csv (submit this file).
+
 Output: <movie>_speed.csv (time, signed rpm, quality), <movie>_speed.png (speed history and ring kymograph)
 and <movie>_summary.txt (steady speed before OFF, decay, stop or reversal time, fastest reverse rpm, reverse turns).
 ALWAYS confirm a reported reversal by looking at the original frames.
@@ -186,7 +192,35 @@ def speed_series(Q, t, dt, win_s=1.0, hop_s=0.25, qmin=0.15):
         L, sm, qs = best
         rpm = sm / L / dt / 6.0                           # deg/s -> rpm ; + = pattern moves to larger phi
         out.append((c, rpm, qs, L))
-    return np.array(out)
+    return refine_period(Q, t, dt, np.array(out), win_s)
+
+
+def refine_period(Q, t, dt, S, win_s):
+    """Unbiased speed from the repeat time of the ring pattern.  The shift estimate above gives the sign and a first
+    speed, but tall vanes seen obliquely change shape around the ring and bias it (about +10% in tests).  Four equal
+    vanes make the ring pattern repeat exactly every 90 deg of rotation, whatever its shape: find the frame lag with
+    the best (zero-shift) similarity near the expected repeat and use speed = k * 90 deg / repeat time."""
+    X = Q.reshape(len(Q), -1); X = X / (np.linalg.norm(X, axis=1, keepdims=True) + 1e-9); n = len(X)
+    S = S.copy()
+    for row in S:
+        c, r = row[0], row[1]
+        if not np.isfinite(r) or abs(r) < 0.5: continue
+        f90 = 15.0 / abs(r) / dt                          # frames per 90 deg
+        k = max(1, int(np.ceil(6.0 / f90)))               # use k quarter turns so that the repeat spans >= 6 frames
+        Lg = k * f90
+        if Lg > n / 3 or Lg * dt > 30: continue
+        i = np.where((t >= c - win_s / 2) & (t < c + win_s / 2))[0]
+        lags = np.arange(max(2, int(0.78 * Lg)), int(np.ceil(1.28 * Lg)) + 2)
+        i = i[i + lags[-1] < n]
+        if BAD is not None: i = i[~BAD[i]]
+        if len(i) < 3: continue
+        cc = np.array([np.mean(np.einsum("ij,ij->i", X[i], X[i + L])) for L in lags])
+        j = int(np.argmax(cc))
+        if j == 0 or j == len(lags) - 1 or cc[j] < 0.3: continue      # no clear repeat: keep the shift estimate
+        d = 0.5 * (cc[j - 1] - cc[j + 1]) / (cc[j - 1] - 2 * cc[j] + cc[j + 1] - 1e-12)
+        Lb = lags[j] + float(np.clip(d, -0.5, 0.5))
+        row[1] = np.sign(r) * k * 15.0 / (Lb * dt)
+    return S
 
 
 def analyse(S, t_on, t_off, fwd, noise_rpm=1.0):
@@ -242,6 +276,45 @@ def analyse(S, t_on, t_off, fwd, noise_rpm=1.0):
     return rf, res
 
 
+def spin_models(t, w0, tau, wc):
+    """dark spin-down after the platter stops: I dw/dt = -D w - tau_c (pivot friction), w >= 0 until it stops.
+    wc = tau_c / D (rpm); wc = 0 is pure gas drag (exponential)."""
+    return np.maximum((w0 + wc) * np.exp(-t / tau) - wc, 0.0)
+
+
+def fit_spin(tt, rr, thr):
+    """Fit the dark spin-down with (G) gas drag only and (F) gas drag + pivot friction; compare with BIC."""
+    from scipy.optimize import least_squares
+    out = {}
+    ok = np.isfinite(rr) & (tt > 1.0)                    # skip the first second (platter braking)
+    t, w = tt[ok], rr[ok]
+    if len(t) < 15 or np.nanmax(w) < 3 * thr:
+        out["spin_fit"] = "not enough data"; return out
+    slow = np.convolve((np.abs(w) < thr).astype(int), np.ones(12, int), "valid") == 12      # about 3 s still
+    tend = t[int(np.argmax(slow))] + 8.0 if slow.any() else t[-1]
+    m = t <= tend; t, w = t[m], w[m]
+    w0g = float(np.median(w[:4]))
+    rG = least_squares(lambda q: q[0] * np.exp(-t / q[1]) - w, [w0g, 30.0], bounds=([0, 0.5], [1000, 5000]))
+    rF = least_squares(lambda q: spin_models(t, q[0], q[1], q[2]) - w, [w0g, 60.0, 0.3 * w0g],
+                       bounds=([0, 0.5, 0], [1000, 5000, 2000]))
+    n = len(t)
+    bic = lambda r, k: n * np.log(max(np.sum(r.fun ** 2), 1e-12) / n) + k * np.log(n)
+    bG, bF = bic(rG, 2), bic(rF, 3)
+    w0, tau, wc = rF.x
+    out.update(spin_start_rpm=round(float(w0), 1),
+               exp_only_decay_time_s=round(float(rG.x[1]), 1), exp_only_rms_rpm=round(float(np.sqrt(np.mean(rG.fun ** 2))), 2),
+               gas_drag_time_s=round(float(tau), 1), pivot_friction_speed_rpm=round(float(wc), 1),
+               pivot_friction_decel_rpm_per_s=round(float(wc / tau), 3),
+               friction_model_rms_rpm=round(float(np.sqrt(np.mean(rF.fun ** 2))), 2),
+               stop_time_model_s=round(float(tau * np.log1p(w0 / wc)), 1) if wc > 1e-6 else None,
+               stop_time_seen_s=round(float(t[int(np.argmax(slow))]), 1) if slow.any() else None,
+               delta_BIC_exp_minus_friction=round(float(bG - bF), 1),
+               preferred_model="gas drag + pivot friction" if bG - bF > 6 else ("gas drag only" if bF - bG > 2 else "undecided"),
+               spin_fit_interval_s=[round(float(t[0]), 1), round(float(t[-1]), 1)])
+    fit_spin.curves = (t, rG.x, rF.x)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("video")
@@ -255,6 +328,11 @@ def main():
     ap.add_argument("--window", type=float, default=1.0, help="averaging window (s)")
     ap.add_argument("--anchor", type=float, nargs=4, metavar=("X", "Y", "W", "H"),
                     help="fixed textured patch (e.g. the bulb base) used to follow small camera shifts")
+    ap.add_argument("--spin", action="store_true",
+                    help="dark spin test: --off is the moment the platter stops; fits gas drag and pivot friction")
+    for k in ("session", "group", "bulb", "run"):
+        ap.add_argument(f"--{k}", default="", help=f"{k} label, copied into Lab6_class_results.csv")
+    ap.add_argument("--platter-rpm", default="", help="spin test: 33 or 45")
     a = ap.parse_args()
     v = Path(a.video); stem = v.with_suffix("")
     if a.show_frame is not None:
@@ -274,10 +352,31 @@ def main():
     S = speed_series(Q, t, dt, a.window)
     to_phys = lambda x: None if x is None else tf[0] + (x - tf[0]) * ffps * dt
     rf, res = analyse(S, to_phys(a.on), to_phys(a.off), a.forward)
+    toff = to_phys(a.off)
+    if a.spin:
+        if toff is None: raise SystemExit("--spin needs --off = file time when the platter stops")
+        for k in ("reversal", "reversal_time_s_after_off", "fastest_reverse_rpm", "reverse_turns", "decay_time_after_off_s",
+                  "decay_fit_interval_s", "steady_rpm_last_30s_before_off"):
+            res.pop(k, None)
+        post = np.isfinite(rf) & (S[:, 0] > toff)
+        res.update(fit_spin(S[post, 0] - toff, rf[post], res.get("noise_threshold_rpm", 1.0)))
     if a.anchor is not None: res["anchor_lost_percent"] = round(float(BAD.mean() * 100), 1)
     res.update(video=v.name, ellipse=ell, file_fps=round(ffps, 3), physical_fps=round(1 / dt, 3),
-               interval_file_s=[round(float(tf[0]), 2), round(float(tf[-1]), 2)])
-    toff = to_phys(a.off)
+               interval_file_s=[round(float(tf[0]), 2), round(float(tf[-1]), 2)],
+               kind="dark spin" if a.spin else "lamp run", session=a.session, group=a.group, bulb=a.bulb, run=a.run,
+               platter_rpm=a.platter_rpm)
+    # one row per analysed movie, appended to the class table (same columns for every group)
+    cols = ["session", "group", "bulb", "run", "kind", "platter_rpm", "video", "steady_rpm_last_30s_before_off",
+            "decay_time_after_off_s", "reversal_time_s_after_off", "fastest_reverse_rpm", "reverse_turns",
+            "first_still_10s_from_s_after_off", "spin_start_rpm", "gas_drag_time_s", "pivot_friction_speed_rpm",
+            "pivot_friction_decel_rpm_per_s", "exp_only_decay_time_s", "delta_BIC_exp_minus_friction", "preferred_model",
+            "stop_time_seen_s", "noise_threshold_rpm", "physical_fps", "ellipse"]
+    new = not Path("Lab6_class_results.csv").exists()
+    with open("Lab6_class_results.csv", "a", newline="") as f:
+        import csv as _csv
+        wr = _csv.writer(f)
+        if new: wr.writerow(cols)
+        wr.writerow([" ".join(map(str, res.get(c, ""))) if isinstance(res.get(c), list) else res.get(c, "") for c in cols])
     with open(f"{stem}_speed.csv", "w") as f:
         f.write("t_s,t_since_off_s,rpm_forward,rpm_clockwise_on_screen,quality,lag_frames\n")
         for (tc, r, q, L), r2 in zip(S, rf):
@@ -289,7 +388,12 @@ def main():
     x0 = toff if toff is not None else 0.0
     ax[0].plot(S[:, 0] - x0, rf, "o-", ms=2.5, lw=1)
     ax[0].axhline(0, color="k", lw=0.8)
-    if toff is not None: ax[0].axvline(0, color="r", ls="--", lw=1, label="lamp OFF")
+    if toff is not None: ax[0].axvline(0, color="r", ls="--", lw=1, label="platter stops" if a.spin else "lamp OFF")
+    if a.spin and hasattr(fit_spin, "curves"):
+        ts, qG, qF = fit_spin.curves; tt_ = np.linspace(0, ts[-1], 300)
+        ax[0].plot(tt_, qG[0] * np.exp(-tt_ / qG[1]), "c--", lw=1.6, label=f"gas drag only: tau {qG[1]:.0f} s")
+        ax[0].plot(tt_, spin_models(tt_, *qF), "k-", lw=1.6,
+                   label=f"gas drag + pivot friction: tau {qF[1]:.0f} s, wc {qF[2]:.0f} rpm")
     if a.on is not None: ax[0].axvline(to_phys(a.on) - x0, color="g", ls="--", lw=1, label="lamp ON")
     if "reversal_time_s_after_off" in res:
         ax[0].axvline(res["reversal_time_s_after_off"], color="m", ls=":", lw=1.5,
@@ -299,7 +403,7 @@ def main():
     K = Q[:, -1, :].T
     step = max(1, len(t) // 3000)
     ax[1].imshow(K[:, ::step], aspect="auto", cmap="gray", extent=[t[0] - x0, t[-1] - x0, 360, 0])
-    ax[1].set_ylabel("angle on ring [deg]"); ax[1].set_xlabel("time since lamp OFF [s]" if toff is not None else "time [s]")
+    ax[1].set_ylabel("angle on ring [deg]"); ax[1].set_xlabel(("time since the platter stopped [s]" if a.spin else "time since lamp OFF [s]") if toff is not None else "time [s]")
     ax[1].set_title("ring kymograph: stripes slope one way = forward, the other way = reverse", fontsize=9)
     fig.tight_layout(); fig.savefig(f"{stem}_speed.png", dpi=130)
     print(json.dumps(res, indent=1)); print(f"wrote {stem}_speed.csv, {stem}_speed.png, {stem}_summary.txt")
