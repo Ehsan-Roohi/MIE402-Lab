@@ -22,8 +22,8 @@ Step 2 - measure:
   --capture-fps  real capture rate if the file is slow motion (e.g. 240 for a 240 fps phone slo-mo)
   --forward   auto (direction while the lamp is on), cw or ccw (as seen by the camera)
 
-Dark spin test (record player, lamp OFF): --off = file time when the platter stops, plus --spin:
-    python Lab6_Rotor_Speed.py S1.mov --ellipse 812 1305 140 60 0 --off 71.4 --spin --platter-rpm 45            --session "Tue PM" --group 3 --bulb 7 --run S1
+Tall-bulb reversal team only. For S0a (R1) or S0b (R2), use the ID on the bulb and the file time when the platter stops:
+    python Lab6_Rotor_Speed.py S0a_phone.mov --ellipse 812 1305 140 60 0 --off 71.4 --spin --platter-rpm 45 --session "Tue PM" --group 5 --bulb 7 --run S0a
   fits the coast-down with (G) gas drag only, w = w0 exp(-t/tau), and (F) gas drag + pivot friction,
   w = (w0 + wc) exp(-t/tau) - wc until it stops; reports both and which one the data prefer (BIC).
 Labels --session --group --bulb --run: every analysis appends one row to Lab6_class_results.csv (submit this file).
@@ -332,7 +332,7 @@ def main():
                     help="dark spin test: --off is the moment the platter stops; fits gas drag and pivot friction")
     for k in ("session", "group", "bulb", "run"):
         ap.add_argument(f"--{k}", default="", help=f"{k} label, copied into Lab6_class_results.csv")
-    ap.add_argument("--platter-rpm", default="", help="spin test: 33 or 45")
+    ap.add_argument("--platter-rpm", default="", help="platter speed in rpm (45 for the tall team's S0a and S0b runs)")
     a = ap.parse_args()
     v = Path(a.video); stem = v.with_suffix("")
     if a.show_frame is not None:

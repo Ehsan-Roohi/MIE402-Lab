@@ -11,7 +11,7 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import inch
-from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
+from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.fonts import addMapping
@@ -100,14 +100,15 @@ story = [
       "turn the pressure difference into an rpm prediction? No full-paper summary, copied figure or extra derivation "
       "is required."),
 
+    PageBreak(),
     P("Q5. Plan your Stage B and the camera", H2),
-    P("Find your group's Stage B task on your session page of the Lab 6 guide (lamp power, lamp distance, dark spin test, "
-      "light-pulse test, two-bulb swap or tall-bulb reversal team). Make one small <b>hold fixed / vary / record</b> "
+    P("Find your section and group in the Lab 6 guide. "
+      "Use the Stage B task in your row. Make one small <b>hold fixed / vary / record</b> "
       "table for your Stage A and Stage B runs on the same bulb. In two sentences, use Q3b to predict how your change "
       "will affect (i) the steady speed and (ii) the reversal (time after OFF and size); a reasoned wrong prediction is "
       "fine."),
     P("Then answer briefly: (1) Why must Phone 1 be fixed and above the rotor, looking down (guide, Figure 2), and why can "
-      "a level side view not show the direction of rotation? (2) Why must Stage A and B use the same 240 s heating time "
+      "a level side view not show the direction of rotation? (2) For a lamp-distance comparison, why use the same 240 s heating time "
       "and start from a rotor at rest after the same cooling wait? (3) Why is more lux not proof of a proportional "
       "increase in driving torque, and why can lux from different lamp spectra not be treated as W/m²? No measurements "
       "or extra figures are required."),
