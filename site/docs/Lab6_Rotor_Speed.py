@@ -105,6 +105,7 @@ def read_profiles(path, ell, t0, t1, cfps, anchor=None, search=60):
     i0 = int(round(t0 * ffps)); cap.set(cv.CAP_PROP_POS_FRAMES, i0)
     P, T, bad, D = [], [], [], []
     tmpl = None
+    cx_, cy_ = 0.0, 0.0                                  # last good shift: the search follows a hand-held camera
     i = i0
     while True:
         ok, f = cap.read()
@@ -116,8 +117,9 @@ def read_profiles(path, ell, t0, t1, cfps, anchor=None, search=60):
         if anchor is not None:
             x, y, w, h = map(int, anchor)
             if tmpl is None: tmpl = g[y:y + h, x:x + w].copy()
-            X0, Y0 = max(0, x - search), max(0, y - search)
-            reg = g[Y0:min(g.shape[0], y + h + search), X0:min(g.shape[1], x + w + search)]
+            xs, ys = int(round(x + cx_)), int(round(y + cy_))
+            X0, Y0 = max(0, xs - search), max(0, ys - search)
+            reg = g[Y0:min(g.shape[0], ys + h + search), X0:min(g.shape[1], xs + w + search)]
             R = cv.matchTemplate(reg, tmpl, cv.TM_CCOEFF_NORMED)
             _, mv, _, (px, py) = cv.minMaxLoc(R)
             good = mv > 0.6
@@ -127,6 +129,7 @@ def read_profiles(path, ell, t0, t1, cfps, anchor=None, search=60):
             if 0 < py < R.shape[0] - 1:
                 a, b, c = R[py - 1, px], R[py, px], R[py + 1, px]; sy = 0.5 * (a - c) / (a - 2 * b + c - 1e-12)
             dx, dy = X0 + px + sx - x, Y0 + py + sy - y
+            if good: cx_, cy_ = dx, dy
         P.append(cv.remap(g, mx + np.float32(dx), my + np.float32(dy), cv.INTER_LINEAR)); T.append(i)
         bad.append(not good); D.append((dx, dy))
         i += 1
@@ -288,12 +291,13 @@ def fit_spin(tt, rr, thr):
     out = {}
     ok = np.isfinite(rr) & (tt > 1.0)                    # skip the first second (platter braking)
     t, w = tt[ok], rr[ok]
-    if len(t) < 15 or np.nanmax(w) < 3 * thr:
+    if len(t) < 15 or np.nanmax(np.abs(w)) < 3 * thr:
         out["spin_fit"] = "not enough data"; return out
     slow = np.convolve((np.abs(w) < thr).astype(int), np.ones(12, int), "valid") == 12      # about 3 s still
     tend = t[int(np.argmax(slow))] + 8.0 if slow.any() else t[-1]
     m = t <= tend; t, w = t[m], w[m]
-    w0g = float(np.median(w[:4]))
+    if np.median(w[:6]) < 0: w = -w                     # no lamp: the spin direction is whatever the platter gave
+    w0g = float(np.clip(np.median(w[:4]), 1.0, 999.0))
     rG = least_squares(lambda q: q[0] * np.exp(-t / q[1]) - w, [w0g, 30.0], bounds=([0, 0.5], [1000, 5000]))
     rF = least_squares(lambda q: spin_models(t, q[0], q[1], q[2]) - w, [w0g, 60.0, 0.3 * w0g],
                        bounds=([0, 0.5, 0], [1000, 5000, 2000]))
