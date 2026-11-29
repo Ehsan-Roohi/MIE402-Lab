@@ -6,7 +6,7 @@ Writes site/docs/Lab6_Group_Assignments.csv, site/docs/MIE402_Lab6_Radiometer_In
 site/docs/MIE402_Lab6_Bench_Checklist.pdf.  Requires reportlab.  Figures: tools/lab6_figures.py.
 
 Each group records the common light run and the Stage B comparison on its session sheet. The tall-bulb
-reversal team alone uses the turntable before Stage A: S0a on R1, then S0b on R2, both at 45 rpm.
+reversal team alone uses the turntable before Stage A: S0a/S0b on R1 and S0c/S0d on R2, at 45 and 33 1/3 rpm.
 """
 import csv
 import os
@@ -35,7 +35,7 @@ COMMON_A = ("Start with the common Stage A lamp run (pages 1-3). Measure ambient
             "Record the rotor through lamp OFF and analyse the movie in the lab.")
 PAIR_A = ("Start with the common Stage A lamp run using the assigned pair (page 5). Put R1 on the left and R2 on the "
           "right as viewed from the lamp. Measure lux at each rotor centre and keep both rotors in view.")
-TALL_A = ("Before Stage A, run the lamp-off turntable test on each tall bulb at 45 rpm: S0a on R1, S0b on R2 (page 6). "
+TALL_A = ("Before Stage A, run the lamp-off turntable test on each tall bulb at 45 and 33 1/3 rpm: S0a, S0b on R1; S0c, S0d on R2 (page 6). "
           "Then film Stage A with R1 left and R2 right at equal lamp distance. Measure lux at both rotor centres.")
 TALL_B = ("Cool, then swap the two tall bulbs and repeat the light run with the witness vane and instructor's thermal "
           "images. Finish with the hair dryer on R1: COOL, then LOW WARM (pages 5 and 7).")
@@ -137,7 +137,7 @@ def on_page(c, doc):
 def page_setup(story, checklist=False):
     story.append(P("Lab 6 | Bench checklist" if checklist else "Lab 6: why does the rotor turn backward?", H1))
     story.append(P("<b>Start here.</b> Find your group on the session sheet (guide pages 8-13). Five groups start "
-                   "the Stage A lamp run below. The <b>tall-bulb reversal team</b> starts with the two turntable "
+                   "the Stage A lamp run below. The <b>tall-bulb reversal team</b> starts with the four turntable "
                    "recordings on guide page 6, then joins Stage A.", NOTE))
     story.append(P("Film the rotor through lamp OFF, check whether it turns backward, and compare the result "
                    "with the Stage B task in your row.", B))
@@ -254,7 +254,8 @@ def page_report(story):
         "cooling of the vanes (Pre-Lab 6 model, Lecture 07). Lux is not absorbed heating power; one A/B pair is not a "
         "full response curve.",
         "<b>Tall-bulb reversal team:</b> Include both turntable speed plots and the table on page 6. For each bulb, "
-        "compare the two fits and compare its turntable drag time with its lamp-off decay time.",
+        "compare the two fits, check whether the 45 and 33 1/3 rpm runs give the same drag time and pivot parameter, "
+        "and compare the turntable drag time with the lamp-off decay time.",
         "<b>Light-pulse team:</b> For each pulse, give the peak rpm, time to peak and whether the rotor reversed.",
         "Upload the group folder (all Phone 1 movies, every _speed.csv and _summary.txt, Lab6_class_results.csv and "
         "the run log) to the Lab 6 data folder announced on Canvas.",
@@ -354,29 +355,31 @@ def page_spin_pulse(story):
     story.append(P("Turntable and light-pulse procedures", H1))
     story.append(P("Tall-bulb reversal team only | Turntable before Stage A", H2))
     story.append(P("With the lamp off, measure how long each cool rotor keeps turning once the glass stops. "
-                   "Use the same 45 rpm setting for both tall bulbs.", B))
+                   "Run each tall bulb at 45 rpm and again at 33 1/3 rpm.", B))
     story.append(FIG.spin_test())
     story += steps([
         "Set the test lamp aside and leave it OFF. Label the tall bulbs R1 and R2. Secure the base of R1 at the "
         "centre of the platter with putty or double-sided tape. Lock the tone arm. Keep the glass clear.",
         "Start Phone 1 on a separate tripod above the rotor. Include the clock, hub and vanes. Film 10 s at rest, "
-        "then turn the platter at 45 rpm for 60 s.",
+        "then turn the platter at <b>45 rpm</b> for 60 s.",
         "Switch off the turntable and hold the platter rim still. Record the time the <b>platter stops</b>. Keep "
         "filming until the vanes stop relative to the glass. Save as <b>S0a_phone</b> and record R1's bulb ID.",
-        "Repeat steps 1-3 with R2 at 45 rpm. Save as <b>S0b_phone</b> with R2's bulb ID. Move both bulbs to "
-        "their Stage A marks and begin the lamp run.",
+        "Keep R1 in place. Repeat steps 2-3 at <b>33 1/3 rpm</b> and save as <b>S0b_phone</b>.",
+        "Repeat steps 1-4 with R2: <b>S0c_phone</b> (45 rpm) and <b>S0d_phone</b> (33 1/3 rpm), with R2's bulb "
+        "ID. Move both bulbs to their Stage A marks and begin the lamp run.",
     ])
     story.append(P("Analyse each movie using its own ellipse, bulb ID and platter-stop file time. Example for "
-                   "Tuesday PM group 5; substitute your own values:", BS))
+                   "Tuesday PM group 5; substitute your own values (use --platter-rpm 33.33 for S0b and S0d):", BS))
     story.append(P("python Lab6_Rotor_Speed.py S0a_phone.mov --ellipse 812 1305 140 60 0 --off 71.4 --spin "
                    "--platter-rpm 45 --session \"Tue PM\" --group 5 --bulb 7 --run S0a", CODE))
     story.append(P("Use the summary to compare drag alone with drag plus approximately constant pivot friction. "
                    "The fitted <i>w</i><sub>c</sub> is the speed at which the two resisting torques are equal in that model.", BS))
     story.append(table([["run / bulb ID", "platter rpm", "start rpm", "drag time (s)", "pivot parameter "
                          "<i>w</i><sub>c</sub> (rpm)", "drag-only time (s)", "preferred model", "stop after platter (s)"],
-                        ["S0a / R1:", "45", "", "", "", "", "", ""], ["S0b / R2:", "45", "", "", "", "", "", ""]],
+                        ["S0a / R1:", "45", "", "", "", "", "", ""], ["S0b / R1:", "33 1/3", "", "", "", "", "", ""],
+                        ["S0c / R2:", "45", "", "", "", "", "", ""], ["S0d / R2:", "33 1/3", "", "", "", "", "", ""]],
                        [0.75 * inch, 0.6 * inch, 0.6 * inch, 0.8 * inch, 0.95 * inch, 0.95 * inch, 1.05 * inch,
-                        W - 5.7 * inch], rowh=[None, 17, 17]))
+                        W - 5.7 * inch], rowh=[None] + [17] * 4))
     story.append(P("Light-pulse team only | Stage B", H2))
     story.append(FIG.pulse())
     story += steps([
@@ -392,7 +395,7 @@ def page_spin_pulse(story):
 def session_page(story, session, groups):
     story.append(P(f"{session} — your group's task", H1))
     tall = next(g for g, t in groups.items() if t[0] == "T")
-    story.append(P(f"<b>Start:</b> Group {tall} takes the two turntable recordings on page 6 before Stage A. "
+    story.append(P(f"<b>Start:</b> Group {tall} takes the four turntable recordings on page 6 before Stage A. "
                    "The other five groups begin Stage A immediately (pages 1-3). After Stage A, cool for at least "
                    "10 min and follow your row.", B))
     rows = [["Group", "Task", "Your assigned comparison"]]
@@ -400,7 +403,7 @@ def session_page(story, session, groups):
         t = groups[g]
         instructions = task_text(t)[1]
         if t[0] == "T":
-            instructions = "<b>Before A:</b> 45 rpm on R1 and R2 separately (S0a, S0b). <b>Stage B:</b> " + instructions
+            instructions = "<b>Before A:</b> 45 and 33 1/3 rpm on R1, then R2 (S0a-S0d). <b>Stage B:</b> " + instructions
         rows.append([f"Group {g}", NAMES[t[0]], instructions])
     story.append(table(rows, [0.6 * inch, 1.0 * inch, W - 1.6 * inch]))
     story.append(Spacer(1, 6))

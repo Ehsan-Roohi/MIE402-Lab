@@ -235,7 +235,7 @@ def spin_test(width=500, height=150):
     d.add(Circle(110, 100, 26, fillColor=GLASS, strokeColor=BLUE))
     d.add(Line(110, 74, 110, 100, strokeColor=GREY)); d.add(Rect(100, 94, 20, 10, fillColor=None, strokeColor=INK))
     curved_arrow(d, 110, 50, 80, 200, 330, RED, 1.2, ry=16)
-    txt(d, 30, 8, "45 rpm, lamp OFF, tone arm locked", 6.8)
+    txt(d, 30, 8, "45 or 33 1/3 rpm, lamp OFF, tone arm locked", 6.8)
     d.add(Line(175, 50, 190, 64, strokeColor=INK, strokeWidth=1.5))
     # tripod
     d.add(Line(240, 20, 250, 95, strokeColor=INK)); d.add(Line(262, 20, 250, 95, strokeColor=INK))
@@ -250,7 +250,7 @@ def spin_test(width=500, height=150):
         words = s.split(" ")
         txt(d, x + 24, 66, " ".join(words[:2]), 6.3, anchor="middle"); txt(d, x + 24, 56, " ".join(words[2:]), 6.3, anchor="middle")
         if k: arrow(d, x - 4, 63, x, 63, INK, 0.6, 3)
-    txt(d, 285, 34, "Tall bulbs only: S0a on R1, then S0b on R2.", 6.8)
+    txt(d, 285, 34, "Tall bulbs only: S0a, S0b on R1; S0c, S0d on R2.", 6.8)
     return d
 
 
