@@ -66,8 +66,8 @@ def make_story():
                 "and exclude the bright panel. Do not change the lamp gap or power, or block the light."),
         step(4, "Select normal <b>Video, 1080p, 60 fps</b>; turn Auto FPS off if available. Keep flash off and "
                 "audio on. Lock focus and exposure; check vane edges are visible with the lamp ON and OFF. "
-                "Keep room lighting fixed. Take a setup photo and settings screenshot. Coordinate any "
-                "Chronos recording with staff before starting (page 2)."),
+                "Keep room lighting fixed. Take a setup photo and settings screenshot. Set up "
+                "Chronos before starting (page 2)."),
         paragraph("Run 1 - Three minutes ON, three minutes OFF", HEAD),
         step(5, "Start the phone <b>5 s before lamp ON</b>. Say your section, group, bulb ID and 'Run 1'. "
                 "Keep the phone fixed and recording continuously."),
@@ -87,26 +87,28 @@ def make_story():
                   "or motion still present at the end."),
         PageBreak(),
         paragraph("Shared equipment and submission", TITLE),
-        paragraph("Chronos - Staff coordinates its use", HEAD),
-        step("C1", "Before the run, staff verifies <b>1000 fps</b> and the actual real-time buffer capacity. "
+        paragraph("Chronos - 250 fps", HEAD),
+        step("C1", "Set the capture rate to <b>250 fps</b>. Check the actual real-time buffer capacity before starting. "
                    "Adjust camera focus/exposure while keeping room light, lamp gap and power unchanged."),
         step("C2", "Start Chronos at lamp ON to record the initial motion. Use the stopwatch to <b>press "
                    "Stop at 120 s</b>; do not power off the camera. If the verified buffer is shorter, stop "
                    "before it fills and record the actual duration. <b>Do not wait for lamp OFF at 180 s.</b> "
                    "The phone continues during saving and records the later lamp-OFF interval and any reversal."),
         step("C3", "Say 'Chronos start' and 'Chronos stop' aloud in the phone movie. Keep original files/frames "
-                   "and record capture fps, resolution, frame count and start/end stopwatch times. At 1000 fps, "
-                   "1000 captured frames represent 1 s of real motion; playback speed is not the capture rate."),
+                   "and record capture fps, resolution, frame count and start/end stopwatch times. At 250 fps, "
+                   "250 captured frames represent 1 s of real motion; playback speed is not the capture rate."),
         paragraph("Turntable - Instructor-selected group only", HEAD),
         step("G1", "Keep the test lamp OFF and room light fixed. The instructor secures the assigned bulb's "
                    "base centrally with putty/tape and locks the tonearm. Put the phone on a separate fixed "
                    "stand showing the rotor and stopwatch."),
         step("G2", "Record <b>10 s at rest</b>, then run the platter at <b>45 rpm for 60 s</b>. "
-                   "Perform this one test with the assigned bulb."),
+                   "Use the assigned bulb for both turntable tests."),
         step("G3", "Switch OFF. With the instructor, stop the platter by its <b>rim, not the glass</b>. "
                    "Mark the actual platter-stop time aloud. Film for the full <b>180 s after that stop</b>, "
                    "even if the vanes stop. Note if they are still moving at the end. Save the original "
                    "movie and condition notes."),
+        step("G4", "Wait until the vanes stop. Repeat G2-G3 at <b>33 1/3 rpm</b> with the same bulb. "
+                   "Save a separate movie; label the two files with their speed settings."),
         paragraph("Thermocouples - Instructor-selected group only", HEAD),
         step("T1", "Use instructor-prepared witness samples and connections. Check live individual T1 and T2 "
                    "readings in degrees C (HOLD off). Photograph and label which "
