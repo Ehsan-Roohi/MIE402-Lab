@@ -7,7 +7,7 @@ from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import SimpleDocTemplate, Paragraph, PageBreak, Table, TableStyle
+from reportlab.platypus import SimpleDocTemplate, Paragraph, PageBreak
 from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,84 +51,78 @@ def footer(canvas, doc):
 
 
 def make_story():
-    story = [
-        paragraph("Lab 6 - Record two lamp tests", TITLE),
-        paragraph("Record and upload two original phone movies, a setup photo and brief notes. "
-                  "Staff will analyze the recordings; no code, plots or formal report are required. "
-                  "The instructor directs specialist stations separately."),
-        paragraph("Set up once", HEAD),
-        step(1, "Record your section, group and bulb ID. Start with the rotor stopped and at least "
-                "<b>10 min of cooling</b> since the previous lamp exposure."),
-        step(2, "Keep the lamp <b>close to the bulb</b> at the instructor-set gap and power, clear of the glass. "
-                "Measure the gap from the emitting face to the nearest glass, in cm. Mark both positions. "
-                "Keep the lamp and bulb at these marks for both runs."),
-        step(3, "Clean the phone's <b>back-camera lens</b> and secure the phone in its stand. View the hub and "
-                "all four vanes from slightly above. Adjust only the phone position, angle or framing to reduce "
-                "glare and exclude the bright panel from the picture. Do not move the lamp or bulb apart, "
-                "or block the light."),
-        step(4, "Select normal <b>Video, 1080p, 60 fps</b>; turn Auto FPS off if available. Keep flash off "
-                "and audio on. Lock focus and exposure on the rotor. Check that vane edges are visible with "
-                "the lamp ON and OFF. Keep room lighting fixed. Take a setup photo and a screenshot of the "
-                "capture settings. Coordinate any Chronos recording with staff before starting (page 2)."),
-        paragraph("Run 1 - One continuous phone movie", HEAD),
+    return [
+        paragraph("Lab 6 - Compare two radiometers", TITLE),
+        paragraph("Record two lamp tests using <b>two different bulbs</b>. Upload original movies, setup photos "
+                  "and brief notes. Staff performs the analysis; no code, plots or formal report are required."),
+        paragraph("Set up Run 1", HEAD),
+        step(1, "Record your section, group, date and first bulb ID. Its rotor must be stopped, with at least "
+                "<b>10 min of cooling</b> since previous heating. Note the actual cooling time."),
+        step(2, "Use the instructor-set lamp power and close gap, keeping the panel clear of the glass. "
+                "Measure from the lamp's emitting face to the nearest glass, in cm. Keep this gap and power "
+                "fixed throughout the run."),
+        step(3, "Clean the phone's <b>back-camera lens</b> and secure it in a stand. View the hub and all four "
+                "vanes from slightly above. Adjust only the phone position, angle or framing to reduce glare "
+                "and exclude the bright panel. Do not change the lamp gap or power, or block the light."),
+        step(4, "Select normal <b>Video, 1080p, 60 fps</b>; turn Auto FPS off if available. Keep flash off and "
+                "audio on. Lock focus and exposure; check vane edges are visible with the lamp ON and OFF. "
+                "Keep room lighting fixed. Take a setup photo and settings screenshot. Coordinate any "
+                "Chronos recording with staff before starting (page 2)."),
+        paragraph("Run 1 - Three minutes ON, three minutes OFF", HEAD),
         step(5, "Start the phone <b>5 s before lamp ON</b>. Say your section, group, bulb ID and 'Run 1'. "
-                "Keep the phone fixed throughout the movie."),
-        step(6, "Switch the lamp ON, say <b>'light on'</b> at the switch and start a stopwatch. "
-                "Leave the lamp on for <b>120 s</b>."),
-        step(7, "At 120 s, switch the lamp OFF and say <b>'light off'</b>. Record continuously for the full "
+                "Keep the phone fixed and recording continuously."),
+        step(6, "Switch the lamp ON, say <b>'light on'</b> and start a stopwatch. Leave it on for "
+                "<b>180 s (3 min)</b>. Chronos stops at 120 s if used; <b>the lamp stays ON until 180 s</b>."),
+        step(7, "At 180 s, switch the lamp OFF and say <b>'light off'</b>. Record for the full "
                 "<b>180 s after OFF, even if the rotor stops</b>. A pause can precede reversal. "
-                "Finish after 180 s and note if it is still moving. Each movie lasts about <b>5 min 5 s</b>."),
-        paragraph("Run 2 - Repeat the same test", HEAD),
-        step(8, "Keep the lamp OFF until the rotor stops and at least <b>10 min</b> have passed. "
-                "Note the actual cooling time. Repeat steps 5-7 as 'Run 2', using the same bulb, lamp gap, "
-                "power and phone settings and position."),
+                "Then finish and note if it is still moving. Each phone movie lasts about <b>6 min 5 s</b>."),
+        paragraph("Run 2 - Use a different bulb", HEAD),
+        step(8, "Replace the first bulb with a <b>different assigned bulb</b>, stopped and cooled for at least "
+                "10 min since its previous heating. Record its ID and actual cooling time. Use the <b>same "
+                "lamp power and measured panel-to-glass gap</b>; remeasure for the new bulb. Reframe and "
+                "refocus the phone if needed, take a new setup photo, then repeat steps 5-7 as 'Run 2'."),
+        paragraph("Brief notes - One entry per run", HEAD),
+        paragraph("Record the original filename, bulb ID, actual phone fps/resolution, lamp power, gap (cm), "
+                  "cooling time (min), spoken ON/OFF marks or clock times, and any interrupted recording "
+                  "or motion still present at the end."),
         PageBreak(),
-        paragraph("Chronos, notes and submission", TITLE),
-        paragraph("Chronos - Staff coordinates one scheduled run", HEAD),
-        paragraph("Staff verifies <b>1000 fps</b>, the actual buffer capacity, and suitable focus and exposure. "
-                  "Keep room lighting, lamp gap and lamp power unchanged. The buffer overwrites its earliest "
-                  "frames when full."),
-        paragraph("If the verified buffer holds at least <b>20 s of real motion</b>, staff records from "
-                  "<b>10 s before lamp OFF to 10 s after OFF</b>. Otherwise, staff specifies and records a "
-                  "shorter window spanning OFF. <b>The phone continues recording during Chronos stopping "
-                  "and saving.</b> Chronos supplements the continuous phone movie."),
-        paragraph("Keep the original Chronos file or frames. Staff records capture fps, resolution, frame count "
-                  "and the lamp-OFF frame or synchronized clock time. Use the <b>capture rate</b>, not playback "
-                  "speed: at 1000 fps, 1000 captured frames represent 1 s of real motion."),
-        paragraph("Brief recording notes", HEAD),
-        paragraph("Put section, group, date and bulb ID at the top. Complete one column per run; "
-                  "keep the spoken ON/OFF announcements in each movie."),
-    ]
-    rows = [
-        ["Condition", "Run 1", "Run 2"],
-        ["Original phone movie filename", "", ""],
-        ["Phone capture fps / resolution", "", ""],
-        ["Lamp power setting / gap (cm)", "", ""],
-        ["ON/OFF announcements present? Clock times, if recorded", "", ""],
-        ["Actual cooling time before run (min)", "", ""],
-        ["Still moving after 180 s OFF? Other recording issue?", "", ""],
-        ["Chronos filename, if recorded; staff adds capture fps, resolution, frame count and OFF frame/time", "", ""],
-    ]
-    table = Table([[paragraph(value, CELL) for value in row] for row in rows],
-                  colWidths=[245, 130, 130], rowHeights=[24, 27, 27, 27, 32, 27, 32, 46])
-    table.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, 0), PALE),
-        ("GRID", (0, 0), (-1, -1), .4, colors.HexColor("#a9b4b7")),
-        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("LEFTPADDING", (0, 0), (-1, -1), 6),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 6),
-    ]))
-    story += [
-        table,
-        paragraph("Save and upload", HEAD),
+        paragraph("Shared equipment and submission", TITLE),
+        paragraph("Chronos - Staff coordinates its use", HEAD),
+        step("C1", "Before the run, staff verifies <b>1000 fps</b> and the actual real-time buffer capacity. "
+                   "Adjust camera focus/exposure while keeping room light, lamp gap and power unchanged."),
+        step("C2", "Start Chronos at lamp ON to record the initial motion. Use the stopwatch to <b>press "
+                   "Stop at 120 s</b>; do not power off the camera. If the verified buffer is shorter, stop "
+                   "before it fills and record the actual duration. <b>Do not wait for lamp OFF at 180 s.</b> "
+                   "The phone continues during saving and records the later lamp-OFF interval and any reversal."),
+        step("C3", "Say 'Chronos start' and 'Chronos stop' aloud in the phone movie. Keep original files/frames "
+                   "and record capture fps, resolution, frame count and start/end stopwatch times. At 1000 fps, "
+                   "1000 captured frames represent 1 s of real motion; playback speed is not the capture rate."),
+        paragraph("Turntable - Instructor-selected group only", HEAD),
+        step("G1", "Keep the test lamp OFF and room light fixed. The instructor secures the assigned bulb's "
+                   "base centrally with putty/tape and locks the tonearm. Put the phone on a separate fixed "
+                   "stand showing the rotor and stopwatch."),
+        step("G2", "Record <b>10 s at rest</b>, then run the platter at <b>45 rpm for 60 s</b>. "
+                   "Perform this one test with the assigned bulb."),
+        step("G3", "Switch OFF. With the instructor, stop the platter by its <b>rim, not the glass</b>. "
+                   "Mark the actual platter-stop time aloud. Film for the full <b>180 s after that stop</b>, "
+                   "even if the vanes stop. Note if they are still moving at the end. Save the original "
+                   "movie and condition notes."),
+        paragraph("Thermocouples - Instructor-selected group only", HEAD),
+        step("T1", "Use instructor-prepared witness samples and connections. Check live individual T1 and T2 "
+                   "readings in degrees C (HOLD off). Photograph and label which "
+                   "sample and surface each channel, <b>T1 and T2</b>, measures. These are witness-sample "
+                   "readings, not the two faces of a vane inside the sealed bulb."),
+        step("T2", "During the same <b>3 min ON / 3 min OFF</b> lamp test, use a second phone to record "
+                   "both meter channels and the stopwatch. Say ON/OFF at the switches and keep the probes "
+                   "fixed. Submit the original meter movie and the channel-to-surface photo."),
+        paragraph("Save and upload - All groups", HEAD),
         step(9, "Before leaving, check the beginning, lamp-OFF moment and end of both phone movies. "
                 "Report any failed or unclear recording to the instructor."),
-        step(10, "Upload both original phone movies, the setup photo, settings screenshot and brief notes to "
-                 "the <b>Lab 6 data location announced in Canvas</b>. Include original Chronos recordings when "
-                 "provided; staff may append shared-equipment files. Keep the original resolution, frame rate "
-                 "and audio. Verify that uploaded files open, and keep the phone originals until upload is confirmed."),
+        step(10, "Upload the two original lamp-test movies, both setup photos, settings screenshot and notes "
+                 "to the <b>Lab 6 data location announced in Canvas</b>. Include any assigned Chronos, "
+                 "turntable or thermocouple files and their conditions. Preserve resolution, frame rate "
+                 "and audio. Verify uploads open; keep phone originals until confirmed."),
     ]
-    return story
 
 
 def main():
