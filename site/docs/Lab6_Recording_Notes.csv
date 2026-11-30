@@ -1,0 +1,3 @@
+date,section,group,bulb_id,run,video_filename,phone_model,phone_resolution,phone_fps,lamp_setting,panel_to_glass_gap_cm,cooling_wait_min,lamp_on_wall_clock_or_spoken_marker,lamp_off_wall_clock_or_spoken_marker,observed_motion_at_video_end,setup_photo,extra_files_if_supplied
+,,,,Run 1,,,,,,,,,,,,
+,,,,Run 2,,,,,,,,,,,,
