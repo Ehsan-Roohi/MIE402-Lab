@@ -2,8 +2,8 @@
 
     python tools/build_prelab6.py
 
-Revised Nov 22: Q3b (reversal after lamp-off) is required, Q5 plans the group's Stage B and the camera, Q6d adds two
-metal-vane states with different diffuse fractions on the two faces. Five required figures.
+Revised Dec 1: Q3b and Q5 match the two-bulb, recording-only laboratory guide.
+The Q1-Q2 numerical teaching example is unchanged. Five required figures.
 """
 import os
 
@@ -56,9 +56,9 @@ story = [
     P("Submit one Word or PDF on Canvas before your own Lab 6 section. Include your name, section, answers Q1-Q6 and "
       "<b>five figures</b>. Open the supplied notebook, run all cells and use its final download cell. Keep the required "
       "numerical settings unchanged; no code edits are needed. The numerical examples are not measurements of our bulb."),
-    P("<b>The goal of Lab 6 is the reverse rotation after lamp-off.</b> Q3b gives you the model of it, Q5 prepares your "
-      "own Stage B, and Q6d shows how a metal vane with two different faces can be pushed either way.", NOTE),
-
+    P("<b>Updated December 1:</b> use the current two-page guide: different bulbs in Runs 1 and 2; "
+      "3 min ON + 3 min OFF; Chronos at 250 fps for the first 2 min. Q1-Q2 retain their 1000 fps "
+      "teaching example; do not substitute the laboratory camera setting.", NOTE),
     P("Q1. From frames to rotation speed", H2),
     P("Passages occur at frames 0, 250, 500, ..., 2000. Capture rate = 1000 fps; four selected events correspond to one "
       "full revolution. Calculate elapsed seconds, completed turns, mean rpm and angular speed [rad/s]. Show "
@@ -82,7 +82,10 @@ story = [
     P("Include <b>Figure 3:</b> PreLab6_Reversal.png. (1) Which case turns backward? (2) Solve case A and show that ω "
       "cannot change sign: why can inertia and drag alone not produce a reversal? (3) From the printed output of case C "
       "give the reversal time, the fastest reverse speed and the reverse turns; which sign must the torque have for "
-      "backward rotation? (4) Name one change in your Stage B task that should change the reversal, and how."),
+      "backward rotation? (4) Run 2 uses a different bulb at the same lamp power and measured gap. Choose one model parameter "
+      "(I, b, beta or Tslow) that could differ, state an assumption and predict its possible effect on reversal. "
+      "No video analysis is required. Steady speed at OFF is a teaching-model assumption; 3 min of heating "
+      "does not guarantee it in the experiment."),
     P("Symbols: I = rotor inertia [kg m²]; ω = angular speed [rad/s]; t = time [s]; τ0 = driving torque before OFF and "
       "τ(t) = driving torque [N m]; b = linear loss coefficient [N m s]; T = I/b [s]; Tth, Tslow = cooling times of the "
       "vanes and of the glass [s]; β = relative size of the opposite torque."),
@@ -101,17 +104,24 @@ story = [
       "is required."),
 
     PageBreak(),
-    P("Q5. Plan your Stage B and the camera", H2),
-    P("Find your section and group in the Lab 6 guide. "
-      "Use the Stage B task in your row. Make one small <b>hold fixed / vary / record</b> "
-      "table for your Stage A and Stage B runs on the same bulb. In two sentences, use Q3b to predict how your change "
-      "will affect (i) the steady speed and (ii) the reversal (time after OFF and size); a reasoned wrong prediction is "
-      "fine."),
-    P("Then answer briefly: (1) Why must Phone 1 be fixed and above the rotor, looking down (guide, Figure 2), and why can "
-      "a level side view not show the direction of rotation? (2) For a lamp-distance comparison, why use the same 240 s heating time "
-      "and start from a rotor at rest after the same cooling wait? (3) Why is more lux not proof of a proportional "
-      "increase in driving torque, and why can lux from different lamp spectra not be treated as W/m²? No measurements "
-      "or extra figures are required."),
+    P("Q5. Plan two bulb recordings and the cameras", H2),
+    P('Read the <a href="https://ehsan-roohi.github.io/MIE402-Lab/docs/MIE402_Lab6_Radiometer_Instructions_Fall2026.pdf" color="blue">current two-page guide</a>. '
+      "For this pre-lab, plan the standard lamp test with different assigned bulbs for Runs 1 and 2. No group-row or stage assignment is needed. "
+      "Make one <b>hold fixed / vary / record</b> table. Include lamp power, measured panel-to-nearest-glass gap, "
+      "room light, heating/recording durations, camera settings, bulb IDs, cooling wait and file/timing notes. "
+      "Use <b>3 min ON + 3 min OFF</b>. Both bulbs start stopped, at least 10 min after previous heating; "
+      "record the actual wait. Recheck the gap and camera framing after swapping bulbs."),
+    P("In two sentences, use Q3b to predict conditionally how changing bulbs could affect rotation during heating "
+      "and the timing or size of reversal. State your assumption; neither steady speed after 3 min nor reversal "
+      "of a larger bulb is guaranteed."),
+    P("Answer briefly: (1) Why fix the phone slightly above the hub, showing all four vanes without glare? Why "
+      "can low-frame-rate video give an ambiguous direction at high speed? (2) Why hold lamp power, measured "
+      "gap and heating duration fixed and record each cooling wait? (3) Chronos uses <b>250 fps for the first "
+      "120 s</b> (or less if the verified buffer is shorter); the lamp turns OFF at 180 s. Why must the phone "
+      "record the whole test, including 180 s after OFF? Which recording contains OFF and later reversal?"),
+    P("No measurements or extra figures are required. In the lab, the assigned hair-dryer group follows the "
+      "guide's HOT/COOL procedure instead of the lamp tests. Turntable and thermocouple tests also remain "
+      "instructor-assigned. No additional pre-lab plan is required for these tests."),
 
     P("Q6. Required molecular Monte Carlo", H2),
     P("Run the required cells. They sample molecular wall-crossing speeds, calculate collision impulses and average the "
@@ -130,12 +140,13 @@ story = [
       "illumination need not keep increasing speed, and the role of losses. The last two are a thin aluminium vane "
       "(both faces at one temperature) with a_black = 1 and a_shiny = 0.85: explain how an isothermal vane can still be "
       "pushed, and what happens to the sign when the vane is cooler than the gas. Connect this to Q3b case C."),
-    P("Model boundary and report connection", H2),
+    P("Model boundary and laboratory deliverables", H2),
     P("The model has independent molecular collisions, prescribed temperatures and reflection rules. It omits gas-gas "
       "collisions, vane edges, enclosure, heat balance and rotor motion. It is not a full DSMC model of our bulb, and "
       "its pressure difference is not a calibrated torque or rpm prediction. Connect this boundary to your Q4 reading. "
-      "In the lab report you will use your measured speed history and reversal results; that comparison belongs in the "
-      "report, not in this pre-lab."),
+      "For the laboratory, upload original recordings, setup photos, settings and brief conditions/timing notes, "
+      "plus assigned instrument recordings. No student video analysis, measured-speed plots or formal laboratory "
+      "report are required. Pre-lab calculations and five figures remain required."),
     P("Final check", H2),
     P("One document; answers Q1-Q6 (with Q3a and Q3b); five readable figures with captions; Q2 three-row table; Q5 plan "
       "table; Q6b nine-row table; Q6d four-row table. Optional notebook sections are not graded. Running the notebook "
