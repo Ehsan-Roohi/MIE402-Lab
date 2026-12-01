@@ -31,6 +31,8 @@ HEAD = ParagraphStyle("Head", parent=BODY, fontName="LabTimes-Bold", fontSize=13
 CELL = ParagraphStyle("Cell", parent=BODY, fontSize=10.2, leading=12.1, spaceAfter=0)
 STEP = ParagraphStyle("Step", parent=BODY, leftIndent=19, firstLineIndent=-19)
 STEP2 = ParagraphStyle("Step2", parent=STEP, fontSize=10.6, leading=12.6, spaceAfter=4)
+LUXSTEP = ParagraphStyle("LuxStep", parent=STEP, fontSize=10.6, leading=12.8, spaceAfter=6,
+                         textColor=colors.HexColor("#125a9c"), backColor=colors.HexColor("#e8f3ff"), borderPadding=4)
 HEAD2 = ParagraphStyle("Head2", parent=HEAD, fontSize=12, leading=14, spaceBefore=5, spaceAfter=3)
 
 
@@ -50,7 +52,7 @@ def footer(canvas, doc):
     canvas.saveState()
     canvas.setFont("LabTimes", 8.7)
     canvas.setFillColor(INK)
-    canvas.drawString(43, 768, "MIE 402  |  Lab 6  |  Recording instructions  |  November 30, 2026")
+    canvas.drawString(43, 768, "MIE 402  |  Lab 6  |  Recording instructions  |  December 1, 2026")
     canvas.drawRightString(569, 768, str(doc.page))
     canvas.drawString(43, 25, "Prof. Ehsan Roohi  |  University of Massachusetts Amherst")
     canvas.restoreState()
@@ -67,6 +69,14 @@ def make_story():
         step(2, "Use the instructor-set lamp power and close gap, keeping the panel clear of the glass. "
                 "Measure from the lamp's emitting face to the nearest glass, in cm. Keep this gap and power "
                 "fixed throughout the run."),
+        step("2a", "<b>LT40 lux meter - before each lamp run; skip for hair-dryer tests.</b> With the sensor capped, "
+                   "hold Power to turn on; briefly press CAL/ZERO. When CAL clears, remove the cap and select LUX. "
+                   "Use live readings: HOLD/MAX/AVG/MIN off.", LUXSTEP),
+        step("2b", "Mark the bulb position and vane height, then move the bulb aside. Put the white sensor dome "
+                   "at the rotor-centre position and height, facing the lamp. Keep the lamp fixed; do not shade the sensor.", LUXSTEP),
+        step("2c", "Record stable <b>lamp-OFF and lamp-ON lux</b> at the planned power; photograph both displays. "
+                   "Apply any x10/x100 multiplier. Switch the lamp OFF, remove the meter and restore the bulb and gap. "
+                   "This is an external reference, not light measured inside the bulb.", LUXSTEP),
         step(3, "Clean the phone's <b>back-camera lens</b> and secure it in a stand. View the hub and all four "
                 "vanes from slightly above. Adjust only the phone position, angle or framing to reduce glare "
                 "and exclude the bright panel. Do not change the lamp gap or power, or block the light."),
@@ -85,12 +95,13 @@ def make_story():
         paragraph("Run 2 - Use a different bulb", HEAD),
         step(8, "Replace the first bulb with a <b>different assigned bulb</b>, stopped and cooled for at least "
                 "10 min since its previous heating. Record its ID and actual cooling time. Use the <b>same "
-                "lamp power and measured panel-to-glass gap</b>; remeasure for the new bulb. Reframe and "
+                "lamp power and measured panel-to-glass gap</b>; remeasure for the new bulb. <font color='#125a9c' backColor='#e8f3ff'>Repeat lux steps 2a-2c.</font> Reframe and "
                 "refocus the phone if needed, take a new setup photo, then repeat steps 5-7 as 'Run 2'."),
         paragraph("Brief notes - One entry per run", HEAD),
         paragraph("Record the original filename, bulb ID, actual phone fps/resolution, lamp power, gap (cm), "
                   "cooling time (min), spoken ON/OFF marks or clock times, and any interrupted recording "
-                  "or motion still present at the end."),
+                  "or motion still present at the end. <font color='#125a9c' backColor='#e8f3ff'>Include OFF/ON lux "
+                  "and meter photos for each lamp run.</font>"),
         PageBreak(),
         paragraph("Shared equipment and submission", TITLE),
         paragraph("Chronos - 250 fps", HEAD2),
