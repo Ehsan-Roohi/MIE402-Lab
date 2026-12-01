@@ -30,14 +30,20 @@ HEAD = ParagraphStyle("Head", parent=BODY, fontName="LabTimes-Bold", fontSize=13
                       leading=16, spaceBefore=9, spaceAfter=6)
 CELL = ParagraphStyle("Cell", parent=BODY, fontSize=10.2, leading=12.1, spaceAfter=0)
 STEP = ParagraphStyle("Step", parent=BODY, leftIndent=19, firstLineIndent=-19)
+STEP2 = ParagraphStyle("Step2", parent=STEP, fontSize=10.6, leading=12.6, spaceAfter=4)
+HEAD2 = ParagraphStyle("Head2", parent=HEAD, fontSize=12, leading=14, spaceBefore=5, spaceAfter=3)
 
 
 def paragraph(text, style=BODY):
     return Paragraph(text, style)
 
 
-def step(number, text):
-    return paragraph(f"<b>{number}.</b>  {text}", STEP)
+def step(number, text, style=STEP):
+    return paragraph(f"<b>{number}.</b>  {text}", style)
+
+
+def step2(number, text):
+    return step(number, text, STEP2)
 
 
 def footer(canvas, doc):
@@ -87,42 +93,52 @@ def make_story():
                   "or motion still present at the end."),
         PageBreak(),
         paragraph("Shared equipment and submission", TITLE),
-        paragraph("Chronos - 250 fps", HEAD),
-        step("C1", "Set the capture rate to <b>250 fps</b>. Check the actual real-time buffer capacity before starting. "
+        paragraph("Chronos - 250 fps", HEAD2),
+        step2("C1", "Set the capture rate to <b>250 fps</b>. Check the actual real-time buffer capacity before starting. "
                    "Adjust camera focus/exposure while keeping room light, lamp gap and power unchanged."),
-        step("C2", "Start Chronos at lamp ON to record the initial motion. Use the stopwatch to <b>press "
+        step2("C2", "Start Chronos at lamp ON to record the initial motion. Use the stopwatch to <b>press "
                    "Stop at 120 s</b>; do not power off the camera. If the verified buffer is shorter, stop "
                    "before it fills and record the actual duration. <b>Do not wait for lamp OFF at 180 s.</b> "
                    "The phone continues during saving and records the later lamp-OFF interval and any reversal."),
-        step("C3", "Say 'Chronos start' and 'Chronos stop' aloud in the phone movie. Keep original files/frames "
+        step2("C3", "Say 'Chronos start' and 'Chronos stop' aloud in the phone movie. Keep original files/frames "
                    "and record capture fps, resolution, frame count and start/end stopwatch times. At 250 fps, "
                    "250 captured frames represent 1 s of real motion; playback speed is not the capture rate."),
-        paragraph("Turntable - Instructor-selected group only", HEAD),
-        step("G1", "Keep the test lamp OFF and room light fixed. The instructor secures the assigned bulb's "
+        paragraph("Turntable - Instructor-selected group only", HEAD2),
+        step2("G1", "Keep the test lamp OFF and room light fixed. The instructor secures the assigned bulb's "
                    "base centrally with putty/tape and locks the tonearm. Put the phone on a separate fixed "
                    "stand showing the rotor and stopwatch."),
-        step("G2", "Record <b>10 s at rest</b>, then run the platter at <b>45 rpm for 60 s</b>. "
+        step2("G2", "Record <b>10 s at rest</b>, then run the platter at <b>45 rpm for 60 s</b>. "
                    "Use the assigned bulb for both turntable tests."),
-        step("G3", "Switch OFF. With the instructor, stop the platter by its <b>rim, not the glass</b>. "
+        step2("G3", "Switch OFF. With the instructor, stop the platter by its <b>rim, not the glass</b>. "
                    "Mark the actual platter-stop time aloud. Film for the full <b>180 s after that stop</b>, "
                    "even if the vanes stop. Note if they are still moving at the end. Save the original "
                    "movie and condition notes."),
-        step("G4", "Wait until the vanes stop. Repeat G2-G3 at <b>33 1/3 rpm</b> with the same bulb. "
+        step2("G4", "Wait until the vanes stop. Repeat G2-G3 at <b>33 1/3 rpm</b> with the same bulb. "
                    "Save a separate movie; label the two files with their speed settings."),
-        paragraph("Thermocouples - Instructor-selected group only", HEAD),
-        step("T1", "Use instructor-prepared witness samples and connections. Check live individual T1 and T2 "
+        paragraph("Thermocouples - Instructor-selected group only", HEAD2),
+        step2("T1", "Use instructor-prepared witness samples and connections. Check live individual T1 and T2 "
                    "readings in degrees C (HOLD off). Photograph and label which "
                    "sample and surface each channel, <b>T1 and T2</b>, measures. These are witness-sample "
                    "readings, not the two faces of a vane inside the sealed bulb."),
-        step("T2", "During the same <b>3 min ON / 3 min OFF</b> lamp test, use a second phone to record "
+        step2("T2", "During the same <b>3 min ON / 3 min OFF</b> lamp test, use a second phone to record "
                    "both meter channels and the stopwatch. Say ON/OFF at the switches and keep the probes "
                    "fixed. Submit the original meter movie and the channel-to-surface photo."),
-        paragraph("Save and upload - All groups", HEAD),
-        step(9, "Before leaving, check the beginning, lamp-OFF moment and end of both phone movies. "
+        paragraph("Hair dryer - Instructor-selected group only (replaces the lamp in Runs 1 and 2)", HEAD2),
+        step2("H1", "Keep the lamp OFF. Set up the bulb and phone as in steps 1-4. Fix the dryer in a clamp at the "
+                   "instructor-set distance, aimed at <b>one side of the glass at vane height</b>, not at the base. "
+                   "Measure the nozzle-to-glass gap (cm) and keep the dryer, setting and gap fixed."),
+        step2("H2", "Start the phone 5 s early and say 'Dryer Run 1'. Switch to <b>HOT for 180 s</b> (say 'hot on'), "
+                   "then switch directly to <b>COOL for 180 s</b> (say 'cool on'), then OFF (say 'off') and film "
+                   "<b>60 s more</b>. Note if the rotor reverses and when."),
+        step2("H3", "The air must not move or shake the bulb; keep hands out of the airflow and do not touch hot glass. "
+                   "Repeat H2 as 'Dryer Run 2' with a different cooled bulb, same gap and side. "
+                   "In the notes, add dryer model, HOT/COOL settings, gap and which side was blown."),
+        paragraph("Save and upload - All groups", HEAD2),
+        step2(9, "Before leaving, check the beginning, lamp-OFF moment and end of both phone movies. "
                 "Report any failed or unclear recording to the instructor."),
-        step(10, "Upload the two original lamp-test movies, both setup photos, settings screenshot and notes "
+        step2(10, "Upload the two original lamp-test movies, both setup photos, settings screenshot and notes "
                  "to the <b>Lab 6 data location announced in Canvas</b>. Include any assigned Chronos, "
-                 "turntable or thermocouple files and their conditions. Preserve resolution, frame rate "
+                 "turntable, thermocouple or hair-dryer files and their conditions. Preserve resolution, frame rate "
                  "and audio. Verify uploads open; keep phone originals until confirmed."),
     ]
 
