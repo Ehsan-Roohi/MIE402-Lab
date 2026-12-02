@@ -61,14 +61,14 @@ def footer(canvas, doc):
 def make_story():
     return [
         paragraph("Lab 6 - Compare two radiometers", TITLE),
-        paragraph("Record two lamp tests using <b>two different bulbs</b>. Upload original movies, setup photos "
+        paragraph("Record two runs using <b>two different bulbs</b>. The assigned dryer group follows H1-H3 on page 2. Upload movies, setup photos "
                   "and brief notes. Staff performs the analysis; no code, plots or formal report are required."),
         paragraph("Set up Run 1", HEAD),
         step(1, "Record your section, group, date and first bulb ID. Its rotor must be stopped, with at least "
                 "<b>10 min of cooling</b> since previous heating. Note the actual cooling time."),
-        step(2, "Use the instructor-set lamp power and close gap, keeping the panel clear of the glass. "
-                "Measure from the lamp's emitting face to the nearest glass, in cm. Keep this gap and power "
-                "fixed throughout the run."),
+        step(2, "Set the assigned lamp power. Measure the gap in cm from the emitting face to the nearest glass. "
+                "Keep the lamp clear of the glass. <b>Dec 2 repeat group only:</b> B2 first, A1 second, "
+                "both at High (setting 2) and 7.5 cm. All other groups use their assigned conditions."),
         step("2a", "<b>LT40 lux meter - before each lamp run; skip for hair-dryer tests.</b> With the sensor capped, "
                    "hold Power to turn on; briefly press CAL/ZERO. When CAL clears, remove the cap and select LUX. "
                    "Use live readings: HOLD/MAX/AVG/MIN off.", LUXSTEP),
@@ -77,31 +77,29 @@ def make_story():
         step("2c", "Record stable <b>lamp-OFF and lamp-ON lux</b> at the planned power; photograph both displays. "
                    "Apply any x10/x100 multiplier. Switch the lamp OFF, remove the meter and restore the bulb and gap. "
                    "This is an external reference, not light measured inside the bulb.", LUXSTEP),
-        step(3, "Clean the phone's <b>back-camera lens</b> and secure it in a stand. View the hub and all four "
-                "vanes from slightly above. Adjust only the phone position, angle or framing to reduce glare "
-                "and exclude the bright panel. Do not change the lamp gap or power, or block the light."),
-        step(4, "Select normal <b>Video, 1080p, 60 fps</b>; turn Auto FPS off if available. Keep flash off and "
-                "audio on. Lock focus and exposure; check vane edges are visible with the lamp ON and OFF. "
-                "Keep room lighting fixed. Take a setup photo and settings screenshot. Set up "
-                "Chronos before starting (page 2)."),
+        step(3, "Clean the phone's back lens and secure the phone in its stand. Frame the hub and all four vanes "
+                "from slightly above. Reduce glare by moving the phone. Keep the lamp and bulb fixed."),
+        step(4, "Select <b>1080p, 60 fps</b>, audio on, flash off and Auto FPS off if available. Lock focus and exposure. "
+                "<b>With the lamp OFF, check that you can see the vane edges in room light.</b> Also check with the "
+                "lamp ON. Keep room lighting fixed. Take a setup photo and settings screenshot. Prepare Chronos (page 2)."),
         paragraph("Run 1 - Three minutes ON, three minutes OFF", HEAD),
-        step(5, "Start the phone <b>5 s before lamp ON</b>. Say your section, group, bulb ID and 'Run 1'. "
-                "Keep the phone fixed and recording continuously."),
-        step(6, "Switch the lamp ON, say <b>'light on'</b> and start a stopwatch. Leave it on for "
-                "<b>180 s (3 min)</b>. Chronos stops at 120 s if used; <b>the lamp stays ON until 180 s</b>."),
-        step(7, "At 180 s, switch the lamp OFF and say <b>'light off'</b>. Record for the full "
-                "<b>180 s after OFF, even if the rotor stops</b>. A pause can precede reversal. "
-                "Then finish and note if it is still moving. Each phone movie lasts about <b>6 min 5 s</b>."),
+        step(5, "Start the phone <b>5 s before lamp ON</b>. Say your section, group, bulb ID and run number. "
+                "One teammate reads the phone's elapsed recording time (mm:ss) and writes it down at each switch."),
+        step(6, "Switch the lamp ON, say <b>'lamp on'</b> and start the stopwatch. Keep the lamp on for <b>3 min</b>. "
+                "Stop Chronos at 2 min as described on page 2. Keep the phone recording."),
+        step(7, "At 3 min, switch the lamp OFF and say <b>'lamp off'</b>. "
+                "<span backColor='#fff0bc'><b>Keep filming for 3 full minutes after lamp OFF, even if the rotor pauses.</b></span> "
+                "It may then reverse or stay stopped. Keep the phone, bulb and room lighting fixed. At the end, "
+                "say whether the rotor is moving and enter this in the notes."),
         paragraph("Run 2 - Use a different bulb", HEAD),
         step(8, "Replace the first bulb with a <b>different assigned bulb</b>, stopped and cooled for at least "
                 "10 min since its previous heating. Record its ID and actual cooling time. Use the <b>same "
                 "lamp power and measured panel-to-glass gap</b>; remeasure for the new bulb. <font color='#125a9c' backColor='#e8f3ff'>Repeat lux steps 2a-2c.</font> Reframe and "
                 "refocus the phone if needed, take a new setup photo, then repeat steps 5-7 as 'Run 2'."),
         paragraph("Brief notes - One entry per run", HEAD),
-        paragraph("Record the original filename, bulb ID, actual phone fps/resolution, lamp power, gap (cm), "
-                  "cooling time (min), spoken ON/OFF marks or clock times, and any interrupted recording "
-                  "or motion still present at the end. <font color='#125a9c' backColor='#e8f3ff'>Include OFF/ON lux "
-                  "and meter photos for each lamp run.</font>"),
+        paragraph("Enter the original phone filename, bulb ID, phone fps/resolution, lamp power, gap (cm), cooling "
+                  "time (min), actual switch times (mm:ss from video start), and any recording issue. "
+                  "<font color='#125a9c' backColor='#e8f3ff'>Include OFF/ON lux and meter photos for each lamp run.</font>"),
         PageBreak(),
         paragraph("Shared equipment and submission", TITLE),
         paragraph("Chronos - 250 fps", HEAD2),
@@ -135,22 +133,23 @@ def make_story():
                    "both meter channels and the stopwatch. Say ON/OFF at the switches and keep the probes "
                    "fixed. Submit the original meter movie and the channel-to-surface photo."),
         paragraph("Hair dryer - Instructor-selected group only (replaces the lamp in Runs 1 and 2)", HEAD2),
-        step2("H1", "Keep the lamp OFF. Set up the bulb and phone as in steps 1-4. Fix the dryer in a clamp at the "
-                   "instructor-set distance, aimed at <b>one side of the glass at vane height</b>, not at the base. "
-                   "Measure the nozzle-to-glass gap (cm) and keep the dryer, setting and gap fixed."),
-        step2("H2", "Start the phone 5 s early and say 'Dryer Run 1'. Switch to <b>HOT for 180 s</b> (say 'hot on'), "
-                   "then switch directly to <b>COOL for 180 s</b> (say 'cool on'), then OFF (say 'off') and film "
-                   "<b>60 s more</b>. Note if the rotor reverses and when."),
-        step2("H3", "The air must not move or shake the bulb; keep hands out of the airflow and do not touch hot glass. "
-                   "Repeat H2 as 'Dryer Run 2' with a different cooled bulb, same gap and side. "
-                   "In the notes, add dryer model, HOT/COOL settings, gap and which side was blown."),
+        step2("H1", "Start with a stopped bulb cooled for at least 10 min. Keep the lamp OFF. Secure the phone at "
+                   "<b>1080p, 60 fps, audio on</b> with all four vanes visible in room light. Clamp the dryer at the "
+                   "assigned gap, aimed at one side of the bulb at vane height. <b>Measure from the nozzle opening to "
+                   "the nearest glass in cm.</b> Record the gap and keep the gap, aim and fan speed fixed."),
+        step2("H2", "Start the phone 5 s early. Say the bulb ID and run number. Apply <b>HOT for 180 s</b>, switch "
+                   "directly to <b>COOL for 180 s</b>, then turn the dryer <b>OFF and film for 60 s more</b>. "
+                   "<span backColor='#fff0bc'><b>At each switch, say 'hot', 'cool' or 'dryer off'. A teammate writes "
+                   "the phone time (mm:ss) for each.</b></span> Keep recording through any pause."),
+        step2("H3", "The bulb must stay still in the airflow. Keep hands clear of the jet and hot glass. Repeat "
+                   "with a different stopped bulb cooled for at least 10 min, using the same gap and side. "
+                   "Record dryer model, settings, side exposed and any reversal you see, with its phone time."),
         paragraph("Save and upload - All groups", HEAD2),
-        step2(9, "Before leaving, check the beginning, lamp-OFF moment and end of both phone movies. "
-                "Report any failed or unclear recording to the instructor."),
-        step2(10, "Upload the two original lamp-test movies, both setup photos, settings screenshot and notes "
-                 "to the <b>Lab 6 data location announced in Canvas</b>. Include any assigned Chronos, "
-                 "turntable, thermocouple or hair-dryer files and their conditions. Preserve resolution, frame rate "
-                 "and audio. Verify uploads open; keep phone originals until confirmed."),
+        step2(9, "Play back part of each original phone movie <b>with sound</b>. Check the bulb ID, switch marks and "
+                "final frames against your notes. If audio is missing, flag it and submit the written switch times."),
+        step2(10, "Upload both original <b>phone movies</b> for your assigned tests, setup photos, settings screenshot "
+                 "and notes to the <b>Lab 6 data location announced in Canvas</b>. Include assigned instrument files. "
+                 "Keep the original resolution, frame rate and audio. Open the uploads before leaving and keep the phone originals until confirmed."),
     ]
 
 

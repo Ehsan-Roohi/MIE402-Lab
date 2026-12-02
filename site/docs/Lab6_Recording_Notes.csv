@@ -1,3 +1,3 @@
-date,section,group,bulb_id,run,phone_video_filename,phone_capture_fps_and_resolution,lamp_setting_and_gap_cm,cooling_wait_min,on_off_announcements_or_clock_times,still_moving_after_180s_or_recording_issue,setup_photo,settings_photo,chronos_filename_if_recorded,chronos_capture_fps_resolution_frame_count,chronos_start_end_stopwatch_times_and_actual_duration_s,assigned_turntable_or_thermocouple_files_and_conditions,lamp_off_lux,lamp_on_lux,lux_display_photos
-,,,,Run 1,,,,,,,,,,,,,,,
-,,,,Run 2,,,,,,,,,,,,,,,
+date,section,group,bulb_id,run,phone_video_filename,phone_capture_fps_and_resolution,lamp_setting_and_gap_cm,cooling_wait_min,phone_elapsed_mm_ss_at_each_switch,still_moving_after_180s_or_recording_issue,setup_photo,settings_photo,chronos_filename_if_recorded,chronos_capture_fps_resolution_frame_count,chronos_start_end_stopwatch_times_and_actual_duration_s,assigned_turntable_or_thermocouple_files_and_conditions,lamp_off_lux,lamp_on_lux,lux_display_photos
+,,,,Run 1,,,,,Lamp ON __:__ / OFF __:__  OR  dryer HOT __:__ / COOL __:__ / OFF __:__,,,,,,,,,,
+,,,,Run 2,,,,,Lamp ON __:__ / OFF __:__  OR  dryer HOT __:__ / COOL __:__ / OFF __:__,,,,,,,,,,
