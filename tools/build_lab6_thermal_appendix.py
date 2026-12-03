@@ -42,7 +42,7 @@ def start(c, page, title, intro):
     c.setFont(BOLD, 11.5)
     c.drawString(LEFT, 749, 'MIE 402  |  LAB 6  |  THERMAL APPENDIX')
     c.setFont(REG, 11)
-    c.drawRightString(W-LEFT, 749, f'Assigned groups  |  {page} / 3')
+    c.drawRightString(W-LEFT, 749, f'Assigned groups  |  {page} / 4')
     c.setStrokeColor(TEAL)
     c.line(LEFT, 740, W-LEFT, 740)
     y = put(c, para(title, 23, 27, bold=True), LEFT, 730, WIDTH)-6
@@ -125,7 +125,7 @@ def dryer_setup(c, y, bulb):
 
 def main():
     c = Canvas(str(PDF), pagesize=letter)
-    c.setTitle('Lab 6 Thermal Appendix | G2 lamp, O2 hair-dryer and G2 hair-dryer tests')
+    c.setTitle('Lab 6 Thermal Appendix | G2 lamp, O2 hair-dryer, G2 hair-dryer and B3/G1 short-pulse tests')
     c.setAuthor('MIE 402 | University of Massachusetts Amherst')
 
     y = start(c, 1, 'G2 spherical radiometer | Lamp test',
@@ -177,6 +177,30 @@ def main():
     y = heading(c, 'Hand in', y)
     y = bullets(c, hand_in('dryer heat and fan settings, nozzle gap, side heated, cooling time, and the lamp-ON turning direction '
                            'you noted'), y)
+    end(c, y)
+
+    y = start(c, 4, 'B3 and G1 | Short-pulse coast-down test',
+              'For the group assigned B3 and G1. Each bulb gets two lamp-off movies in the same setup: a short 20 s pulse '
+              'and the usual 3 min run. Comparing how the rotor coasts to a stop separates pivot friction from heat left in the glass.')
+    y = heading(c, 'Set up', y)
+    y = bullets(c, [
+        'Lamp at <b>setting 1</b>, face <b>18 cm</b> from the nearest glass, the same as the Dec 2 runs. Measure the gap. '
+        'Mark the bulb position on the bench with tape so B3 and G1 sit in exactly the same place.',
+        STILL, CLOCK,
+        PHONE + ' Keep the glass rim and the base visible too, and do not touch the stand between runs.',
+        'Order: <b>B3 short, G1 short, B3 long, G1 long.</b> Wait at least 10 min between runs on the same bulb.',
+        '<b>Two roles:</b> filming phone; lamp and stopwatch. No thermal camera needed.'], y)
+    y = heading(c, 'Run', y)
+    y = timeline(c, [
+        ('Before 0:00', 'Lamp OFF, rotor still. Start filming 5 s early; say the bulb ID and "short" or "long".', ''),
+        ('0:00', 'Start the stopwatch and switch the lamp <b>ON</b>.', ''),
+        ('0:20', '<b>Short run:</b> say "light off" and switch the lamp OFF.', ''),
+        ('3:00', '<b>Long run:</b> say "light off" and switch the lamp OFF.', ''),
+        ('Stop + 30 s', 'Keep filming until the rotor has been completely still for 30 s, then stop.', '')], y)
+    y = heading(c, 'Hand in', y)
+    y = bullets(c, ['Upload the four original phone movies and one photo of the setup to Lab 6 in Canvas.',
+                    'In the run notes write for each movie: bulb ID, short or long, measured gap, cooling time, and the '
+                    'stopwatch time of lamp ON, lamp OFF and when the rotor stopped.'], y)
     end(c, y)
     c.save()
 
