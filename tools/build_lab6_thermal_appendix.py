@@ -42,28 +42,37 @@ def start(c, page, title, intro):
     c.setFont(BOLD, 11.5)
     c.drawString(LEFT, 749, 'MIE 402  |  LAB 6  |  THERMAL APPENDIX')
     c.setFont(REG, 11)
-    c.drawRightString(W-LEFT, 749, f'Assigned groups  |  {page} / 2')
+    c.drawRightString(W-LEFT, 749, f'Assigned groups  |  {page} / 3')
     c.setStrokeColor(TEAL)
     c.line(LEFT, 740, W-LEFT, 740)
     y = put(c, para(title, 23, 27, bold=True), LEFT, 730, WIDTH)-6
     return put(c, para(intro, 12.3, 15.2), LEFT, y, WIDTH)-13
 
-def step(c, n, text, y):
+def heading(c, text, y):
     c.setFont(BOLD, 12.5)
     c.setFillColor(TEAL)
-    c.drawString(LEFT, y-12, f'{n}.')
-    return put(c, para(text), LEFT+21, y, WIDTH-21)-7
+    c.drawString(LEFT, y-12, text.upper())
+    return y-19
 
-def schedule(c, rows, y):
-    cells = [[para('Stopwatch', 11.2, 13.5, TEAL, True), para('Thermal photo', 11.2, 13.5, TEAL, True)]]
-    cells += [[para(t, 11.7, 14, bold=True), para(action, 11.7, 14)] for t, action in rows]
-    t = Table(cells, colWidths=[122, WIDTH-122], hAlign='LEFT')
+def bullets(c, items, y):
+    for text in items:
+        c.setFont(BOLD, 12)
+        c.setFillColor(TEAL)
+        c.drawString(LEFT+3, y-12, '\u2022')
+        y = put(c, para(text), LEFT+17, y, WIDTH-17)-3.5
+    return y-7
+
+def timeline(c, rows, y):
+    cells = [[para('Stopwatch', 11.2, 13.5, TEAL, True), para('What to do', 11.2, 13.5, TEAL, True),
+              para('Thermal photo', 11.2, 13.5, TEAL, True)]]
+    cells += [[para(t, 11.7, 14, bold=True), para(a, 11.7, 14), para(ph, 11.7, 14, TEAL, True)] for t, a, ph in rows]
+    t = Table(cells, colWidths=[92, WIDTH-92-96, 96], hAlign='LEFT')
     t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),LIGHT),
                            ('LINEBELOW',(0,0),(-1,-1),0.45,RULE),
                            ('VALIGN',(0,0),(-1,-1),'MIDDLE'),
                            ('LEFTPADDING',(0,0),(-1,-1),8),('RIGHTPADDING',(0,0),(-1,-1),8),
-                           ('TOPPADDING',(0,0),(-1,-1),3.2),('BOTTOMPADDING',(0,0),(-1,-1),3.2)]))
-    return put(c,t,LEFT,y,WIDTH)-12
+                           ('TOPPADDING',(0,0),(-1,-1),3.4),('BOTTOMPADDING',(0,0),(-1,-1),3.4)]))
+    return put(c,t,LEFT,y,WIDTH)-13
 
 def end(c, y):
     if y < 34:
@@ -73,53 +82,103 @@ def end(c, y):
     c.drawString(LEFT, 25, 'Prof. Ehsan Roohi  |  University of Massachusetts Amherst  |  Fall 2026')
     c.showPage()
 
-def thermal_setup(dryer=False):
-    loc = 'the side facing the nozzle' if dryer else 'the side facing the lamp'
-    return (f'<b>Set the Fluke Ti401 PRO to °C.</b> From the side, aim the centre spot at a visible patch of outer glass at vane height toward {loc}. '
-            'Keep the camera at the same angle and distance throughout. Check focus, keep the spot clear of glare and the glass edge. Keep the light path or air jet clear. Take a setup photo showing the target. '
-            'Use the centre-spot reading for this patch.')
+CLOCK = ('<b>One clock for everything.</b> Stand a second phone showing a running stopwatch next to the bulb, '
+         'inside the movie frame and readable. All times below are read from this stopwatch.')
+STILL = ('<b>Start cold and still.</b> Wait at least 10 min after any heating. The rotor must be completely still '
+         'before 0:00. If it is drifting, wait.')
+PHONE = ('<b>Filming phone:</b> fixed on a stand, 1080p, 60 fps, audio on, hub and all four vanes in frame. '
+         'Record without a break from before 0:00 to the end. The first 30 s after 0:00 matter most.')
+ROLES = '<b>Three roles:</b> filming phone; {src} and stopwatch; thermal camera.'
+PHOTO = ('<b>At each thermal photo</b> say the bulb ID and the stopwatch time aloud, for example "{b}, three fifteen".')
 
-def file_note():
-    return ('<b>Save before leaving.</b> Upload the original phone movie, thermal-camera files and setup photo to the Lab 6 location in Canvas. '
-            'In the run notes, pair each thermal filename with the bulb ID and actual stopwatch time. If a shot is late or missed, record that.')
+def fluke(side):
+    return ('<b>Thermal camera</b> (Fluke Ti401 PRO, in \u00b0C): from the side, put the centre spot on the outer glass '
+            f'at vane height, on the side facing the {side}. Keep the same spot, angle and distance for every photo. '
+            'Avoid glare and the glass edge.')
+
+def hand_in(extra):
+    return ['Upload the original phone movie, all thermal files and one photo of the setup to Lab 6 in Canvas.',
+            'In the run notes write: bulb ID, ' + extra + ', and the stopwatch time of each thermal photo. '
+            'If a photo was late or missed, write that down.']
+
+DRYER_ROWS = [
+    ('Before 0:00', 'Dryer OFF, rotor still. Start filming 5 s early and say the bulb ID.', 'Baseline'),
+    ('0:00', 'Start the stopwatch. Switch to <b>HOT</b> and say "hot on".', ''),
+    ('2:55', 'Still HOT.', 'Yes'),
+    ('3:00', 'Switch straight to <b>COOL</b> and say "cool on". Keep the air flowing.', ''),
+    ('3:05, 3:10', '5 and 10 s after COOL.', 'Yes, each'),
+    ('3:20, 3:30', '20 and 30 s after COOL.', 'Yes, each'),
+    ('4:00', '60 s after COOL.', 'Yes'),
+    ('6:00', 'Switch the dryer <b>OFF</b> and say "dryer off".', ''),
+    ('6:30', '30 s after OFF.', 'Yes'),
+    ('7:00', 'Stop filming, even if the rotor has stopped earlier.', '')]
+
+def dryer_setup(c, y, bulb):
+    return bullets(c, [
+        'Test lamp OFF, room light on so the vanes are visible.',
+        STILL, CLOCK,
+        'Clamp the dryer at the gap set by the instructor, aimed at one side of the glass at vane height. '
+        'Measure nozzle to nearest glass in cm. Do not move the dryer, the bulb or the fan-speed setting during the run. '
+        'Keep hands away from the air jet and the hot glass.',
+        fluke('nozzle') + ' Keep the nozzle out of the centre spot.',
+        PHONE, ROLES.format(src='dryer'), PHOTO.format(b=bulb)], y)
 
 def main():
     c = Canvas(str(PDF), pagesize=letter)
-    c.setTitle('Lab 6 Thermal Appendix | G2 lamp and O2 hair-dryer tests')
+    c.setTitle('Lab 6 Thermal Appendix | G2 lamp, O2 hair-dryer and G2 hair-dryer tests')
     c.setAuthor('MIE 402 | University of Massachusetts Amherst')
+
     y = start(c, 1, 'G2 spherical radiometer | Lamp test',
-              'Use this page if assigned G2 and the lamp. Each group runs G2 once at its assigned setting. The two groups share the same G2, lamp and thermal camera in turn.')
-    y = step(c, 1, '<b>Check the assignment.</b> The first group uses lamp setting 1 and the second uses setting 2, unless the instructor assigns the reverse order. Set the emitting face <b>2.5 cm from the nearest glass</b>. Keep lamp angle, room lighting and bulb position the same for both groups.', y)
-    y = step(c, 2, '<b>Start with a cooled bulb.</b> Allow at least 10 min since heating. Start when the rotor is still and the glass is close to its initial room-temperature reading. Follow guide steps 2a-2c for lamp-OFF and lamp-ON lux at vane height. Photograph the meter with its unit and multiplier visible, then restore G2.', y)
-    y = step(c, 3, thermal_setup(), y)
-    y = step(c, 4, '<b>Assign one person to the phone, one to the lamp and stopwatch, and one to the Fluke.</b> Start the fixed phone (1080p, 60 fps, audio on) 5 s early. Say “G2” and the lamp setting. At <b>0:00</b> switch the lamp ON and start the stopwatch. At <b>3:00</b> say “light off” and switch it OFF. Film until <b>6:00</b>, even if the rotor pauses. Keep the stopwatch running.', y)
-    y = step(c, 5, '<b>Take one thermal photo at each listed time.</b> At every shutter press, call out “G2, photo” and the actual stopwatch time so it is recorded in the phone movie.', y)
-    y = schedule(c, [
-        ('Before 0:00', 'Lamp OFF, phone recording. Take the cooled-glass baseline.'),
-        ('2:55', 'Lamp ON, 5 seconds before switch-off.'),
-        ('3:15 and 3:30', '15 and 30 seconds after switch-off.'),
-        ('3:45, 3:55 and 4:05', '45, 55 and 65 seconds after switch-off.'),
-        ('4:30', '90 seconds after switch-off.')],y)
-    y = step(c, 6, file_note()+' Record lamp setting, both lux readings, measured gap and cooling time. Use the main guide for the other assigned bulb (B2 if assigned) at the same setting and gap.', y)
-    end(c,y)
+              'For the two groups assigned G2 with the lamp. Each group runs G2 once: the first group at lamp setting 1, '
+              'the second at setting 2, unless the instructor says otherwise.')
+    y = heading(c, 'Set up', y)
+    y = bullets(c, [
+        'Lamp face <b>2.5 cm</b> from the nearest glass. Same lamp angle, bulb position and room lighting for both groups.',
+        'Measure lux at vane height with the lamp OFF and ON (guide steps 2a-2c). Photograph the meter with its unit and '
+        'multiplier visible. Then put G2 back.',
+        STILL, CLOCK, fluke('lamp'), PHONE, ROLES.format(src='lamp'), PHOTO.format(b='G2')], y)
+    y = heading(c, 'Run', y)
+    y = timeline(c, [
+        ('Before 0:00', 'Lamp OFF, rotor still. Start filming 5 s early and say "G2" and the lamp setting.', 'Baseline'),
+        ('0:00', 'Start the stopwatch and switch the lamp <b>ON</b>.', ''),
+        ('2:55', 'Lamp still ON.', 'Yes'),
+        ('3:00', 'Say "light off" and switch the lamp <b>OFF</b>.', ''),
+        ('3:15, 3:30', '15 and 30 s after OFF.', 'Yes, each'),
+        ('3:45, 3:55, 4:05', '45, 55 and 65 s after OFF.', 'Yes, each'),
+        ('4:30', '90 s after OFF.', 'Yes'),
+        ('6:00', 'Stop filming, even if the rotor has stopped earlier.', '')], y)
+    y = heading(c, 'Hand in', y)
+    y = bullets(c, hand_in('lamp setting, both lux readings, measured gap, cooling time'), y)
+    end(c, y)
+
     y = start(c, 2, 'O2 tall radiometer | Hair-dryer test',
-              'Use this page if assigned O2 and the hair dryer. Film O2 through both changes: from HOT to COOL while the fan is running, and from COOL to OFF.')
-    y = step(c, 1, '<b>Keep the test lamp OFF.</b> Start with O2 still and cooled for at least 10 min since heating. Clamp the dryer at the instructor-set gap, aimed at one side of the glass at vane height. Measure nozzle outlet to nearest glass in cm. Keep the gap, aim and fan-speed setting fixed; the bulb must stay still. Keep hands clear of the air jet and hot glass.', y)
-    y = step(c, 2, thermal_setup(True)+' Keep the nozzle outside the centre spot. Leave the room light on so the four vanes stay visible.', y)
-    y = step(c, 3, '<b>Assign one person to the phone, one to the dryer and stopwatch, and one to the Fluke.</b> Frame the hub and vanes on the fixed phone (1080p, 60 fps, audio on). Start filming 5 s early and say “O2, dryer”. At <b>0:00</b> start the stopwatch, switch to HOT and say “hot on”.', y)
-    y = step(c, 4, 'At <b>3:00</b> switch directly to <b>COOL</b> and say “cool on”. Leave the air flowing for 3 min. At <b>6:00</b> switch the dryer <b>OFF</b> and say “dryer off”. Keep filming until <b>7:00</b>, even if the rotor pauses. Keep the stopwatch running.', y)
-    y = step(c, 5, '<b>Take one thermal photo at each listed time.</b> At every shutter press, call out “O2, photo” and the actual stopwatch time so it is recorded in the phone movie.', y)
-    y = schedule(c, [
-        ('Before 0:00', 'Dryer OFF, phone recording. Take the cooled-glass baseline.'),
-        ('2:55', 'HOT, 5 seconds before switching to COOL.'),
-        ('3:05 and 3:10', '5 and 10 seconds after COOL starts.'),
-        ('3:20 and 3:30', '20 and 30 seconds after COOL starts.'),
-        ('4:00', '60 seconds after COOL starts.'),
-        ('6:30', '30 seconds after the dryer is switched OFF.')], y)
-    y = step(c, 6, file_note()+' Record the dryer settings, nozzle gap, side heated and cooling time. Use guide step H3 for the other assigned bulb.', y)
-    end(c,y)
+              'For the group assigned O2 with the hair dryer. One continuous movie covers three stages: '
+              'HOT air, COOL air, dryer OFF.')
+    y = heading(c, 'Set up', y)
+    y = dryer_setup(c, y, 'O2')
+    y = heading(c, 'Run', y)
+    y = timeline(c, DRYER_ROWS, y)
+    y = heading(c, 'Hand in', y)
+    y = bullets(c, hand_in('dryer heat and fan settings, nozzle gap, side heated, cooling time'), y)
+    end(c, y)
+
+    y = start(c, 3, 'G2 spherical radiometer | Hair-dryer test',
+              'For the group the instructor assigns. This is the same G2 used in the lamp test, now heated through the glass '
+              'by the dryer instead of the lamp. Run it after both G2 lamp runs are finished.')
+    y = heading(c, 'Set up', y)
+    y = bullets(c, [
+        '<b>Before you start,</b> watch G2 under the lamp for a few seconds, or ask a G2 lamp group, and write down which way '
+        'it turns with the lamp ON: black side leading or silver side leading. Then switch the lamp off and move it away.',
+        '<b>Set up exactly as on page 2,</b> with G2 in place of O2: cold and still rotor, stopwatch phone in the movie frame, '
+        'dryer clamped at the same gap, thermal spot on the glass facing the nozzle, three roles.',
+        PHOTO.format(b='G2')], y)
+    y = heading(c, 'Run', y)
+    y = timeline(c, DRYER_ROWS, y)
+    y = heading(c, 'Hand in', y)
+    y = bullets(c, hand_in('dryer heat and fan settings, nozzle gap, side heated, cooling time, and the lamp-ON turning direction '
+                           'you noted'), y)
+    end(c, y)
     c.save()
 
 if __name__ == '__main__':
     main()
-
