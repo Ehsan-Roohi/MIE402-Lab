@@ -66,7 +66,8 @@ def make_story():
         paragraph("Set up Run 1", HEAD),
         step(1, "Record your section, group, date and first bulb ID. Its rotor must be <b>completely still</b> (if it drifts, wait), with at least "
                 "<b>10 min of cooling</b> since previous heating. Note the actual cooling time."),
-        step(2, "Set the assigned lamp power. Measure the gap in cm from the emitting face to the nearest glass. "
+        step(2, "Set the lamp to <b>High (setting 2)</b> and the gap to <b>7.5 cm</b> from the emitting face to the nearest glass, "
+                "unless the thermal appendix assigns otherwise. Measure and record the actual gap. "
                 "Keep the lamp clear of the glass."),
         step("2a", "<b>LT40 lux meter - before each lamp run; skip for hair-dryer tests.</b> With the sensor capped, "
                    "hold Power to turn on; briefly press CAL/ZERO. When CAL clears, remove the cap and select LUX. "
