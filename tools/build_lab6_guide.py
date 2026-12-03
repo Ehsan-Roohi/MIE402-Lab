@@ -52,7 +52,7 @@ def footer(canvas, doc):
     canvas.saveState()
     canvas.setFont("LabTimes", 8.7)
     canvas.setFillColor(INK)
-    canvas.drawString(43, 768, "MIE 402  |  Lab 6  |  Recording instructions  |  December 1, 2026")
+    canvas.drawString(43, 768, "MIE 402  |  Lab 6  |  Recording instructions  |  December 3, 2026")
     canvas.drawRightString(569, 768, str(doc.page))
     canvas.drawString(43, 25, "Prof. Ehsan Roohi  |  University of Massachusetts Amherst")
     canvas.restoreState()
@@ -64,11 +64,10 @@ def make_story():
         paragraph("Record two runs using <b>two different bulbs</b>. The assigned dryer group follows H1-H3 on page 2. Upload movies, setup photos "
                   "and brief notes. Staff performs the analysis; no code, plots or formal report are required."),
         paragraph("Set up Run 1", HEAD),
-        step(1, "Record your section, group, date and first bulb ID. Its rotor must be stopped, with at least "
+        step(1, "Record your section, group, date and first bulb ID. Its rotor must be <b>completely still</b> (if it drifts, wait), with at least "
                 "<b>10 min of cooling</b> since previous heating. Note the actual cooling time."),
         step(2, "Set the assigned lamp power. Measure the gap in cm from the emitting face to the nearest glass. "
-                "Keep the lamp clear of the glass. <b>Dec 2 repeat group only:</b> B2 first, A1 second, "
-                "both at High (setting 2) and 7.5 cm. All other groups use their assigned conditions."),
+                "Keep the lamp clear of the glass."),
         step("2a", "<b>LT40 lux meter - before each lamp run; skip for hair-dryer tests.</b> With the sensor capped, "
                    "hold Power to turn on; briefly press CAL/ZERO. When CAL clears, remove the cap and select LUX. "
                    "Use live readings: HOLD/MAX/AVG/MIN off.", LUXSTEP),
@@ -83,7 +82,8 @@ def make_story():
                 "<b>With the lamp OFF, check that you can see the vane edges in room light.</b> Also check with the "
                 "lamp ON. Keep room lighting fixed. Take a setup photo and settings screenshot. Prepare Chronos (page 2)."),
         paragraph("Run 1 - Three minutes ON, three minutes OFF", HEAD),
-        step(5, "Start the phone <b>5 s before lamp ON</b>. Say your section, group, bulb ID and run number. "
+        step(5, "Start the phone <b>5 s before lamp ON</b>; <b>do not cut the first 30 s</b>. If you have a spare phone, put a running "
+                "stopwatch inside the movie frame. Say your section, group, bulb ID and run number. "
                 "One teammate reads the phone's elapsed recording time (mm:ss) and writes it down at each switch."),
         step(6, "Switch the lamp ON, say <b>'lamp on'</b> and start the stopwatch. Keep the lamp on for <b>3 min</b>. "
                 "Stop Chronos at 2 min as described on page 2. Keep the phone recording."),
