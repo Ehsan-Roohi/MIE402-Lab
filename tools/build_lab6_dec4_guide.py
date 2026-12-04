@@ -104,7 +104,8 @@ y=table(["Station","Run 1","Run 2"],[
     ("3","A4 · 2.5 cm · 3 min ON","A4 · 10 cm · 3 min ON"),
     ("4","G2 · 2.5 cm · 3 min ON","G2 · 5 cm · 3 min ON"),
     ("5","G1 · 2.5 cm · 3 min ON","B3 · 2.5 cm · 3 min ON"),
-    ("6","C3 · 2.5 cm · 3 min ON","O1 · 2.5 cm · 3 min ON")
+    ("6","C3 · 2.5 cm · 3 min ON","O1 · 2.5 cm · 3 min ON"),
+    ("7","O3 · 2.5 cm · 3 min ON","O2 · 2.5 cm · 3 min ON")
 ],[85,221,220],y)-12
 
 finish(y)
