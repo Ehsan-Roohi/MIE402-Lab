@@ -115,28 +115,17 @@ def build(session):
     ],[85,221,220],y)-12
 
     finish(y)
-    if S=="morning":
-        y=start("Thermocouple test: witness vane",3)
-        y=text("The witness-vane group does this test in addition to its station runs, with the Omega HH-52 (two K-type thermocouples). It measures the temperature difference between the black and shiny faces of a vane under the lamp. Use lamp setting 2, a 2.5 cm gap, a 3 min run, then a 30 s run.",L,y)-13
-        y=heading("Both runs",y)
-        y=step(1,"A <b>second phone</b> films the HH-52 display for the whole run, with a running stopwatch beside it in the same frame. Audio on. Say “light on” and “light off” aloud so the movies can be matched.",y)
-        y=step(2,"Photograph where T1 and T2 are attached and write it in the notes. A reading without its location cannot be used.",y)
-        y=step(3,"Start each run only after the reading has been steady for 1 min. Keep filming <b>5 min after OFF</b>. Before the 30 s run, wait until the reading is back within 0.2 °C of its starting value.",y)-4
-        y=heading("Witness vane, meter in T1−T2 mode",y)
-        y=step(1,"<b>T1 on the black face, T2 on the shiny face</b>, both at the vane centre. Write “T1 = black” on the fixture.",y)
-        y=step(2,"Place the witness vane outside the radiometer, 2.5 cm from the lamp face at lamp-centre height, facing the lamp the same way as the radiometer vanes. Nothing may shade it. Avoid drafts: no fan, no one walking past.",y)
-        y=step(3,"Display <b>T1−T2</b> during the runs. Before and after each run, also read T1 and T2 alone and say them aloud.",y)-4
-    else:
-        y=start("Thermocouple test: radiometer glass",3)
-        y=text("The witness-vane group does this test in addition to its station runs, with the Omega HH-52 (two K-type thermocouples). It tapes the thermocouples to the glass of its own radiometer and measures how fast the glass cools after lamp OFF. Use lamp setting 2, a 2.5 cm gap, a 3 min run, then a 30 s run.",L,y)-13
-        y=heading("Both runs",y)
-        y=step(1,"A <b>second phone</b> films the HH-52 display for the whole run, with a running stopwatch beside it in the same frame. Audio on. Say “light on” and “light off” aloud so the movies can be matched.",y)
-        y=step(2,"Photograph where T1 and T2 are attached and write it in the notes. A reading without its location cannot be used.",y)
-        y=step(3,"Start each run only after the reading has been steady for 1 min. Keep filming <b>5 min after OFF</b>. Before the 30 s run, wait until the reading is back within 0.2 °C of its starting value.",y)-4
-        y=heading("Thermocouples on the radiometer glass",y)
-        y=step(1,"During your 2.5 cm runs, tape <b>T1 on the lamp side</b> of the glass and <b>T2 on the far side</b>, both at vane height, with a small piece of aluminium tape. The tape must not sit in the beam between lamp and vanes, and must not touch the lamp.",y)
-        y=step(2,"The first phone films the rotor as on page 1. The second phone films the meter. Display T1 for the whole run. At 0:30, 1:00, 2:00 and 3:00 after OFF, switch to T2 for 5 s, say the value aloud, then return to T1.",y)
-        y=step(3,"Do the 3 min run first, then the 30 s run after 10 min of cooling. Remove the tape gently after the last run.",y)-4
+    y=start("Thermocouple group: radiometer glass",3)
+    y=text("One group in each session (morning and afternoon) is the thermocouple group. Because taping and filming the meter take time, this group does <b>only one run</b>: its station bulb at lamp setting 2, 2.5 cm gap, <b>3 min ON</b>, then 5 min of filming after OFF. It skips its other station runs. The test measures how fast the radiometer glass cools after lamp OFF, using the Omega HH-52 (two K-type thermocouples).",L,y)-13
+    y=heading("Before the run",y)
+    y=step(1,"Tape <b>T1 on the lamp side</b> of the glass and <b>T2 on the far side</b>, both at vane height, with a small piece of aluminium tape. The tape must not sit in the beam between lamp and vanes, and must not touch the lamp.",y)
+    y=step(2,"Photograph where T1 and T2 are attached and write it in the notes. A reading without its location cannot be used.",y)
+    y=step(3,"Wait until the T1 reading has been steady for 1 min and the rotor is still. Then start, as on page 1.",y)-4
+    y=heading("During the run",y)
+    y=step(1,"The <b>first phone</b> films the rotor exactly as on page 1.",y)
+    y=step(2,"A <b>second phone</b> films the HH-52 display for the whole run, with a running stopwatch beside it in the same frame. Audio on. Say “light on” and “light off” aloud so the two movies can be matched.",y)
+    y=step(3,"Display T1 for the whole run. At 0:30, 1:00, 2:00 and 3:00 after OFF, switch to T2 for 5 s, say the value aloud, then return to T1. Keep filming both phones until <b>5 min after OFF</b>.",y)
+    y=step(4,"Remove the tape gently after the run.",y)-4
     y=heading("Hand in",y)
     y=text("All meter and rotor movies, the photo of the thermocouple positions, and in the notes: bulb ID, T1 and T2 locations, meter mode, and the stopwatch times of lamp ON and OFF.",L,y)
     finish(y)
