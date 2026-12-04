@@ -1,4 +1,4 @@
-"""Build the December 4 radiometer station guides: one PDF for the morning session, one for the afternoon."""
+"""Build the December 4 radiometer station guide (same for the morning and afternoon sessions)."""
 from pathlib import Path
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import letter
@@ -51,7 +51,7 @@ def table(headers,rows,widths,y):
     return put(box,L,y,W)
 def start(title,page):
     c.setFillColor(teal);c.setFont("CourseTimesBold",11.5)
-    c.drawString(L,750,f"MIE 402   |   LAB 6   |   FRIDAY, DECEMBER 4   |   {S.upper()} SESSION")
+    c.drawString(L,750,"MIE 402   |   LAB 6   |   FRIDAY, DECEMBER 4   |   AM AND PM")
     c.setFont("CourseTimes",11.5);c.drawRightString(R,750,f"Station guide   |   {page} / 3")
     c.setStrokeColor(teal);c.setLineWidth(.8);c.line(L,740,R,740)
     return text(title,L,727,bold=True,size=24.7,lead=30)-8
@@ -66,11 +66,11 @@ def finish(y):
 def build(session):
     global c, S
     S = session
-    c = Canvas(str(DOCS / f"MIE402_Lab6_Guide_Dec4_{session.capitalize()}.pdf"), pagesize=letter)
-    c.setTitle(f"Lab 6 | December 4 {session} station guide")
+    c = Canvas(str(DOCS / "MIE402_Lab6_Guide_Dec4.pdf"), pagesize=letter)
+    c.setTitle("Lab 6 | December 4 station guide")
     c.setAuthor("MIE 402 | University of Massachusetts Amherst")
     y=start("Film the rotor before and after lamp-off",1)
-    y=text(f"<b>Friday {S}:</b> Group 1 uses A1. Group 2 uses B2. Each group records two continuous phone movies of the same bulb. Use lamp setting <b>2 (High)</b>, with a <b>2.5 cm gap</b>. Run 1 uses 30 s of light. Run 2 uses 3 min. See page 2 for the A1 thermal photos, the B2 high-speed clip and other assigned stations.",L,y)-13
+    y=text(f"<b>Friday, both sessions:</b> Group 1 uses A1. Group 2 uses B2. Each group records two continuous phone movies of the same bulb. Use lamp setting <b>2 (High)</b>, with a <b>2.5 cm gap</b>. Run 1 uses 30 s of light. Run 2 uses 3 min. See page 2 for the A1 thermal photos, the B2 high-speed clip and other assigned stations.",L,y)-13
     y=heading("Set up each run",y)
     y=step(1,"Read the ID on the base. Start with a stationary rotor and at least <b>10 min of cooling</b> since the last heating of that bulb. Record the actual cooling time.",y)
     y=step(2,"Aim the lamp at vane height. Measure from the emitting face to the nearest glass. Photograph the ruler and setup. At each new bulb position or gap, use the LT40 at vane height facing the lamp. Photograph the lamp-OFF and lamp-ON readings, with the lx unit and multiplier visible. Restore the bulb to its mark.",y)
@@ -89,8 +89,8 @@ def build(session):
     finish(y)
 
     y=start("Station assignments",2)
-    y=text("Use lamp setting <b>2</b>. Allow at least 10 min of cooling before reusing a bulb. "+("The afternoon session repeats the same bulb, gap and timing." if S=="morning" else "These are the same bulbs, gaps and timing as the morning session, so every result is measured twice.")+"",L,y)-15
-    y=heading(f"Friday {S}",y)
+    y=text("Use lamp setting <b>2</b>. Allow at least 10 min of cooling before reusing a bulb. The morning and afternoon sessions use the same stations, bulbs, gaps and timing, so every result is measured twice.",L,y)-15
+    y=heading("Stations 1 and 2",y)
     y=table(["Group / station","Bulb","Run 1","Run 2"],[
         ("1","A1","2.5 cm · 30 s ON","2.5 cm · 3 min ON"),
         ("2","B2","2.5 cm · 30 s ON","2.5 cm · 3 min ON")],[114,65,173,174],y)-9
@@ -132,5 +132,4 @@ def build(session):
     c.save()
 
 
-for session in ("morning", "afternoon"):
-    build(session)
+build("both")
