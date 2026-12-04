@@ -79,14 +79,15 @@ def main():
     y = start(c, 2, 'Station cards',
               'All runs use lamp setting 2. The 2.5 cm, 3 min run is the reference test at every station; stations 1 and 2 do '
               'their 30 s run first. Wait at least 10 min between two runs on the same bulb. A different bulb can start as soon '
-              'as it is set up and still.')
+              'as it is set up and still. If a session has only six groups, station 7 stays empty.')
     y = table(c, ['Station', 'Bulb', 'Run 1', 'Run 2', 'Why'], [
         ('1', 'A1', '2.5 cm, lamp ON <b>30 s</b>', '2.5 cm, lamp ON 3 min', 'Does a short heating still give a reversal?'),
         ('2', 'B2', '2.5 cm, lamp ON <b>30 s</b>', '2.5 cm, lamp ON 3 min', 'Same question, second bulb'),
         ('3', 'A4', '2.5 cm, lamp ON 3 min', '<b>10 cm</b>, lamp ON 3 min', 'Gap at which the reversal disappears'),
         ('4', 'G2', '2.5 cm, lamp ON 3 min', '<b>5 cm</b>, lamp ON 3 min', 'Gap at which the reversal disappears'),
         ('5', 'G1, then B3', 'G1: 2.5 cm, lamp ON 3 min', 'B3: 2.5 cm, lamp ON 3 min', 'Do these bulbs reverse with strong heating?'),
-        ('6', 'C3, then O1', 'C3: 2.5 cm, lamp ON 3 min', 'O1: 2.5 cm, lamp ON 3 min', 'First 60 fps records of these bulbs')],
+        ('6', 'C3, then O1', 'C3: 2.5 cm, lamp ON 3 min', 'O1: 2.5 cm, lamp ON 3 min', 'First 60 fps records of these bulbs'),
+        ('7', 'O3, then O2', 'O3: 2.5 cm, lamp ON 3 min', 'O2: 2.5 cm, lamp ON 3 min', 'Tall bulbs: O3 at a known gap; O2 never run with the lamp')],
         [52, 74, 128, 128, WIDTH-52-74-128-128], y, size=11.2)
     y = heading(c, 'Station 1 only: thermal camera', y)
     y = bullets(c, [
