@@ -120,11 +120,12 @@ def build(session):
     y=heading("Before the run",y)
     y=step(1,"Tape <b>T1 on the lamp side</b> of the glass and <b>T2 on the far side</b>, both at vane height, with a small piece of aluminium tape. The tape must not sit in the beam between lamp and vanes, and must not touch the lamp.",y)
     y=step(2,"Photograph where T1 and T2 are attached and write it in the notes. A reading without its location cannot be used.",y)
-    y=step(3,"Wait until the T1 reading has been steady for 1 min and the rotor is still. Then start, as on page 1.",y)-4
+    y=step(3,"<b>Set the HH-52 to show T1 alone, not T1−T2.</b> We need the actual glass temperatures. If the display shows a minus sign between T1 and T2, change the mode before you start.",y)
+    y=step(4,"Before lamp ON, read T1 and T2 alone and say both values aloud (room-temperature baseline). Wait until T1 has been steady for 1 min and the rotor is still. Then start, as on page 1.",y)-4
     y=heading("During the run",y)
     y=step(1,"The <b>first phone</b> films the rotor exactly as on page 1.",y)
     y=step(2,"A <b>second phone</b> films the HH-52 display for the whole run, with a running stopwatch beside it in the same frame. Audio on. Say “light on” and “light off” aloud so the two movies can be matched.",y)
-    y=step(3,"Display T1 for the whole run. At 0:30, 1:00, 2:00 and 3:00 after OFF, switch to T2 for 5 s, say the value aloud, then return to T1. Keep filming both phones until <b>5 min after OFF</b>.",y)
+    y=step(3,"Display <b>T1</b> (not T1−T2) for the whole run. At 0:30, 1:00, 2:00 and 3:00 after OFF, switch to T2 for 5 s, say the value aloud, then return to T1. Keep filming both phones until <b>5 min after OFF</b>.",y)
     y=step(4,"Remove the tape gently after the run.",y)-4
     y=heading("Hand in",y)
     y=text("All meter and rotor movies, the photo of the thermocouple positions, and in the notes: bulb ID, T1 and T2 locations, meter mode, and the stopwatch times of lamp ON and OFF.",L,y)
