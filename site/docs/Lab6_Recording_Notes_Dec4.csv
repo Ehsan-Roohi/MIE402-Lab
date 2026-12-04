@@ -1,0 +1,5 @@
+date,session_morning_or_afternoon,station,group_members,bulb_id,run,lamp_on_duration_s,lamp_setting_number,measured_gap_cm,cooling_wait_min,phone_video_filename,phone_fps_and_resolution,stopwatch_lamp_ON,stopwatch_lamp_OFF,stopwatch_first_stop,stopwatch_first_backward_motion,stopwatch_end_of_recording,moving_when_movie_ended_yes_no,setup_and_ruler_photos,lamp_off_lux,lamp_on_lux,lux_display_photos,station1_thermal_photo_files,station2_chronos_filename_fps_frame_count_start_stop,thermocouple_test_T1_location,thermocouple_test_T2_location,thermocouple_meter_mode,thermocouple_meter_movie,problems_or_repeats
+2026-12-04,,,,,Run 1,,,,,,,,,,,,,,,,,,,,,,,
+2026-12-04,,,,,Run 2,,,,,,,,,,,,,,,,,,,,,,,
+2026-12-04,,,,,"Thermocouple 3 min (page 3, if assigned)",180,,,,,,,,,,,,,,,,,,,,,,
+2026-12-04,,,,,"Thermocouple 30 s (page 3, if assigned)",30,,,,,,,,,,,,,,,,,,,,,,
