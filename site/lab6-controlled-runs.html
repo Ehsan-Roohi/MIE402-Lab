@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Controlled Crookes radiometer runs for MIE 402 Lab 6, December 7–8: one bulb, fixed gap, lamp-on time varied.">
+  <title>Controlled Runs · Lab 6 · MIE 402</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .proto table{border-collapse:collapse;margin:12px 0 18px;width:100%;max-width:760px}
+    .proto th,.proto td{border:1px solid #cfd8dc;padding:6px 10px;text-align:left;vertical-align:top}
+    .proto th{background:#eef3f6}
+    .proto .why{background:#f4f8ec;border-left:4px solid #5b8c2a;padding:10px 14px;margin:14px 0}
+    .proto .warn{background:#fff6e5;border-left:4px solid #c98a00;padding:10px 14px;margin:14px 0}
+    .proto ol li,.proto ul li{margin:4px 0}
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="index.html">MIE 402 <span>UMass Amherst</span></a>
+  <nav aria-label="Course navigation"><a href="index.html">Overview</a><a href="lab6.html">Lab 6</a><a href="lecture07.html">Lecture 07</a></nav>
+</div></header>
+<main id="main" class="proto">
+  <p class="eyebrow"><a href="lab6.html">Lab 6 · Radiometer</a></p>
+  <h1>Controlled runs · December 7 (version 2)</h1>
+  <p class="lede">One radiometer, one lamp gap, and a range of lamp-on times. Monday, December 7 is the main day (about 3½ hours). Tuesday, December 8 is optional and short.</p>
+  <p class="meta">Version 2, December 5. It replaces the earlier 13-run protocol. <a href="docs/Lab6_Controlled_Runs_Dec7.csv" download>Run sheet (CSV)</a></p>
+
+  <div class="why">
+    <p><strong>Why these runs.</strong> The December 1–4 recordings already show the reversal clearly. Several spherical A-bulbs at a 0–2.5 cm gap stop and turn back about 46–64 s after lamp-off. Gaps from 10 to 25 cm are also covered. Four things are still missing:</p>
+    <ol>
+      <li><strong>Lamp-on time.</strong> Almost every run used 3 minutes, so we cannot tell how the reversal depends on the heat stored during illumination.</li>
+      <li><strong>Lamp-on speed.</strong> Phones at 30–60 fps cannot resolve the fast rotor, so we lack its speed and its slowing just after lamp-off.</li>
+      <li><strong>Friction of the same rotor.</strong> We need a spin-down of the same rotor that is used for the lamp runs.</li>
+      <li><strong>Glass temperature.</strong> We need the glass temperature from the same runs.</li>
+    </ol>
+    <p>The runs below collect exactly these data and nothing else.</p>
+  </div>
+
+  <h2>Equipment</h2>
+  <ul>
+    <li><strong>Radiometer A4</strong> (spherical bulb, label A4) for every run. If A4 is unavailable or damaged, use <strong>A2</strong> for all runs and write that down. Do not mix bulbs. Handle the radiometer by the base only.</li>
+    <li>The Lab 6 work lamp, always on <strong>setting 2 (High)</strong>.</li>
+    <li><strong>Gap 2.5 cm</strong> (lamp face to nearest glass, at vane height) for every run.</li>
+    <li>Chronos high-speed camera. Phone 1 on a stand, recording the rotor. Phone 2 recording the thermometer display. A stopwatch visible to both phones and to the Chronos.</li>
+    <li>Omega HH-52 with thermocouple T1, a small piece of aluminium tape, a ruler, the Extech LT40 lux meter, and the record-player turntable.</li>
+  </ul>
+
+  <h2>Setup (start of each day)</h2>
+  <ol>
+    <li>Tape an outline around the radiometer base on the bench and mark the lamp position for the 2.5 cm gap. Photograph the ruler in place. Do not move either one between runs.</li>
+    <li>Tape <strong>T1</strong> to the outside of the glass on the lamp side, at vane height, slightly off the lamp–vane line so that it does not shade the vanes. Route the wire away from the beam. Set the HH-52 to °C and to show <strong>T1</strong>, not T1−T2. Photograph the bead.</li>
+    <li>Read the room temperature with the lamp off and the bulb cold. Read the lux meter once, at vane height, with the lamp off and on. Photograph the display, including the units.</li>
+    <li><strong>Phone 1:</strong> 1080p, <strong>60 fps</strong>, audio on, hub and all four vanes in the frame, stopwatch readable in the frame. <strong>Phone 2:</strong> HH-52 display and stopwatch in the frame.</li>
+    <li><strong>Chronos:</strong> framed tightly on the vanes, with the stopwatch visible. Use <strong>500 fps</strong> if the buffer then holds at least 30 s; otherwise use 250 fps. Write down the frame rate.</li>
+  </ol>
+
+  <h2>Part A · Turntable spin-down (first, while the bulb is cold, lamp off)</h2>
+  <ol>
+    <li>Centre A4 on the turntable. Start phone 1, then switch the turntable on at <strong>33 rpm</strong>.</li>
+    <li>After 60 s, stop the platter by hand and say “stop”. Keep filming until the rotor inside has been still for 10 s, or for 3 minutes, whichever comes first.</li>
+    <li>Do this <strong>3 times</strong>, with 1 minute between repeats. Then return A4 to its bench outline.</li>
+  </ol>
+
+  <h2>Part B · Lamp runs</h2>
+  <p><strong>Every run, same steps:</strong></p>
+  <ol>
+    <li><strong>Start cold.</strong> Wait at least 15 minutes after the previous lamp-off. The rotor must be still and T1 within 0.5 °C of room temperature. If not, wait longer.</li>
+    <li>Start phones 1 and 2. Say the run number and the planned lamp-on time.</li>
+    <li><strong>0:00</strong>: start the stopwatch and switch the lamp ON.</li>
+    <li><strong>About 10 s before the planned OFF</strong>, start the Chronos recording. If you use the Chronos pre-trigger, set it to keep about 10 s before the trigger and 20 s after.</li>
+    <li>Switch the lamp OFF exactly at the planned time and say “off”.</li>
+    <li>Read T1 aloud at ON, at OFF, and at 1, 2 and 5 minutes after OFF. Phone 2 records the display.</li>
+    <li>Keep phone 1 recording for <strong>6 minutes after OFF</strong>. If the rotor is still turning backward at 6 minutes, keep recording until it has been still for 30 s, or until 10 minutes after OFF.</li>
+    <li>Fill one row of the <a href="docs/Lab6_Controlled_Runs_Dec7.csv" download>run sheet</a>. Include any problem, such as a bumped stand, a late switch or someone walking past.</li>
+  </ol>
+
+  <h3>Monday, December 7 (main day)</h3>
+  <table>
+    <thead><tr><th>Run</th><th>Lamp on</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>A</td><td>—</td><td>Turntable spin-down, 3 × 33 rpm (Part A)</td></tr>
+      <tr><td>1</td><td>3 min</td><td>Reference: same as the student runs</td></tr>
+      <tr><td>2</td><td>30 s</td><td>Short heating</td></tr>
+      <tr><td>3</td><td>1 min</td><td></td></tr>
+      <tr><td>4</td><td>6 min</td><td>Long heating</td></tr>
+      <tr><td>5</td><td>2 min</td><td></td></tr>
+      <tr><td>6</td><td>3 min</td><td>Repeat of run 1 (drift check)</td></tr>
+    </tbody>
+  </table>
+  <p>Each lamp run takes about 25 minutes including cooling, so the day takes about 3½ hours.</p>
+
+  <h3>Tuesday, December 8 (optional, about 2 hours)</h3>
+  <p>Do these only if Monday is complete and the runs had no problems.</p>
+  <table>
+    <thead><tr><th>Run</th><th>Lamp on</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>7</td><td>30 s</td><td>Repeat of run 2</td></tr>
+      <tr><td>8</td><td>6 min</td><td>Repeat of run 4</td></tr>
+      <tr><td>9</td><td>1 min</td><td>Repeat of run 3</td></tr>
+      <tr><td>10</td><td>3 min, bulb <strong>O3</strong>, 2.5 cm</td><td>One run to settle conflicting O3 records. Photograph the O3 label.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="warn">
+    <p><strong>Dropped from version 1</strong>, because the December 1–4 data already cover them: the 5 and 10 cm gaps, the 45 rpm spin-downs, the third 3-minute repeat, lux readings before every run, and switching to T2 during runs.</p>
+  </div>
+
+  <h2>What to hand in</h2>
+  <ul>
+    <li><strong>Original movie files</strong>, not trimmed or compressed, named <code>A4_runNN_phone1.MOV</code>, <code>A4_runNN_phone2.MOV</code>, <code>A4_runNN_chronos</code> and <code>A4_spinNN_33rpm.MOV</code>.</li>
+    <li><strong>Photos:</strong> ruler at the gap, T1 bead, lux display and bulb label.</li>
+    <li><strong>The run sheet (CSV)</strong>, one row per run. For Part A, write the stopwatch time at which the platter was stopped.</li>
+  </ul>
+  <p>If a run goes wrong, write down what happened and repeat it after the 15-minute cooling. Do not delete any movie.</p>
+</main>
+<footer>Mechanical &amp; Industrial Engineering · Fall 2026<br>Prof. Ehsan Roohi · Use Canvas for submissions and announcements.</footer>
+</body>
+</html>

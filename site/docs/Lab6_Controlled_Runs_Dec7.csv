@@ -1,0 +1,14 @@
+run,date,bulb,gap_cm,lamp_on_planned_s,stopwatch_on,stopwatch_off,room_T_C,cooling_min_before_run,T1_at_on_C,T1_at_off_C,T1_off_plus_1min_C,T1_off_plus_2min_C,T1_off_plus_5min_C,chronos_fps,chronos_file,phone1_file,phone2_file,first_stop_after_off_s,first_backward_after_off_s,notes
+A1,,A4,,,,,,,,,,,,,,,,,,turntable 33 rpm: stopwatch time platter stopped =
+A2,,A4,,,,,,,,,,,,,,,,,,turntable 33 rpm: stopwatch time platter stopped =
+A3,,A4,,,,,,,,,,,,,,,,,,turntable 33 rpm: stopwatch time platter stopped =
+1,2026-12-07,A4,2.5,180,,,,,,,,,,,,,,,,
+2,2026-12-07,A4,2.5,30,,,,,,,,,,,,,,,,
+3,2026-12-07,A4,2.5,60,,,,,,,,,,,,,,,,
+4,2026-12-07,A4,2.5,360,,,,,,,,,,,,,,,,
+5,2026-12-07,A4,2.5,120,,,,,,,,,,,,,,,,
+6,2026-12-07,A4,2.5,180,,,,,,,,,,,,,,,,
+7,2026-12-08,A4,2.5,30,,,,,,,,,,,,,,,,optional
+8,2026-12-08,A4,2.5,360,,,,,,,,,,,,,,,,optional
+9,2026-12-08,A4,2.5,60,,,,,,,,,,,,,,,,optional
+10,2026-12-08,O3,2.5,180,,,,,,,,,,,,,,,,optional; photograph O3 label
